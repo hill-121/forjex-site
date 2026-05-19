@@ -65,7 +65,7 @@
         .section-subtitle { text-align:center; color:var(--gray-600); font-size:1.05rem; margin-bottom:48px; }
 
         /* 核心业务 */
-        .business-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:32px; }
+        .business-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:32px; }
         .business-card {
             background:var(--white); border-radius:var(--radius-lg); padding:32px;
             box-shadow:var(--shadow); transition:var(--transition); position:relative; overflow:hidden;
@@ -153,6 +153,21 @@
             <h2 class="section-title">核心业务</h2>
             <p class="section-subtitle">四大板块，覆盖职教培训全产业链</p>
             <div class="business-grid">
+                <!-- 1. 非标自动化 -->
+                <div class="business-card">
+                    <div class="business-icon">⚙️</div>
+                    <h3>非标自动化</h3>
+                    <p>定制化自动化解决方案，满足特定生产需求。</p>
+                    <ul>
+                        <li>定制化自动化产线设计与集成</li>
+                        <li>专机设备研发与制造</li>
+                        <li>工装夹具设计制造</li>
+                        <li>自动化检测与控制系统</li>
+                        <li>产线升级改造服务</li>
+                        <li>非标设备维护与技术服务</li>
+                    </ul>
+                </div>
+                <!-- 2. 教学仪器 -->
                 <div class="business-card">
                     <div class="business-icon">🔧</div>
                     <h3>教学仪器</h3>
@@ -166,6 +181,7 @@
                         <li>人工智能与网络安全实训室</li>
                     </ul>
                 </div>
+                <!-- 3. 职教培训 -->
                 <div class="business-card">
                     <div class="business-icon">🎓</div>
                     <h3>职教培训</h3>
@@ -179,6 +195,7 @@
                         <li>技能竞赛专项设备</li>
                     </ul>
                 </div>
+                <!-- 4. 仪器仪表 -->
                 <div class="business-card">
                     <div class="business-icon">📊</div>
                     <h3>仪器仪表</h3>
@@ -190,19 +207,6 @@
                         <li>分析仪器与传感器</li>
                         <li>工业控制系统集成</li>
                         <li>海外出口贸易服务</li>
-                    </ul>
-                </div>
-                <div class="business-card">
-                    <div class="business-icon">⚙️</div>
-                    <h3>非标自动化</h3>
-                    <p>定制化自动化解决方案，满足特定生产需求。</p>
-                    <ul>
-                        <li>定制化自动化产线设计与集成</li>
-                        <li>专机设备研发与制造</li>
-                        <li>工装夹具设计制造</li>
-                        <li>自动化检测与控制系统</li>
-                        <li>产线升级改造服务</li>
-                        <li>非标设备维护与技术服务</li>
                     </ul>
                 </div>
             </div>
