@@ -1,9 +1,9 @@
 {
   "owner": {
     "username": "hill-121",
-    "email": "admin@devlab.dev"
+    "email": "admin@forjex.dev"
   },
   "records": {
-    "CNAME": "hill-121.github.io"
+    "CNAME": "forjex.netlify.app"
   }
 }

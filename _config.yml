@@ -1,4 +1,0 @@
-title: DevLab
-exclude:
-  - node_modules
-  - .netlify
