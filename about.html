@@ -1,161 +1,153 @@
-     1|<!DOCTYPE html>
-     2|<html lang="zh-CN">
-     3|<head>
-     4|    <meta charset="UTF-8">
-     5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     6|    <title>关于我 - DevLab 程序设计实验室</title>
-     7|    <link rel="stylesheet" href="style.css">
-     8|    <style>
-     9|        .about-section { padding: 80px 0; }
-    10|        .dev-profile {
-    11|            display: grid;
-    12|            grid-template-columns: 200px 1fr;
-    13|            gap: 40px;
-    14|            align-items: center;
-    15|            margin-bottom: 60px;
-    16|        }
-    17|        .dev-avatar {
-    18|            width: 200px;
-    19|            height: 200px;
-    20|            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    21|            border-radius: 50%;
-    22|            display: flex;
-    23|            align-items: center;
-    24|            justify-content: center;
-    25|            font-size: 4rem;
-    26|        }
-    27|        .dev-info h2 { font-size: 2rem; margin-bottom: 8px; }
-    28|        .dev-info .title { color: var(--primary); margin-bottom: 16px; }
-    29|        .dev-bio {
-    30|            color: var(--gray-600);
-    31|            line-height: 1.8;
-    32|            margin-bottom: 20px;
-    33|        }
-    34|        .dev-stats {
-    35|            display: grid;
-    36|            grid-template-columns: repeat(3, 1fr);
-    37|            gap: 20px;
-    38|            margin: 40px 0;
-    39|        }
-    40|        .stat-card {
-    41|            background: var(--white);
-    42|            padding: 24px;
-    43|            border-radius: var(--radius-md);
-    44|            text-align: center;
-    45|            box-shadow: var(--shadow);
-    46|        }
-    47|        .stat-number {
-    48|            font-size: 2rem;
-    49|            font-weight: 900;
-    50|            color: var(--primary);
-    51|            display: block;
-    52|        }
-    53|        .stat-label {
-    54|            font-size: 0.85rem;
-    55|            color: var(--gray-600);
-    56|        }
-    57|        .skill-list {
-    58|            display: flex;
-    59|            flex-wrap: wrap;
-    60|            gap: 8px;
-    61|            margin-top: 12px;
-    62|        }
-    63|        .skill-tag {
-    64|            background: var(--primary-light);
-    65|            color: var(--primary);
-    66|            padding: 6px 12px;
-    67|            border-radius: 16px;
-    68|            font-size: 0.85rem;
-    69|        }
-    70|    </style>
-    71|</head>
-    72|<body>
-    73|    <nav class="navbar" id="navbar">
-    74|        <div class="container nav-container">
-    75|            <a href="index.html" class="logo">
-    76|                <span class="logo-icon">💻</span>
-    77|                <span class="logo-text">DevLab <span style="font-size:.8rem;font-weight:400;opacity:.7">软件作品集</span></span>
-    78|            </a>
-    79|            <ul class="nav-links" id="navLinks">
-    80|                <li><a href="index.html">首页</a></li>
-    81|                <li><a href="index.html#projects">项目展示</a></li>
-    82|                <li><a href="screenshots.html">项目截图</a></li>
-    83|                <li><a href="about.html">关于我</a></li>
-    84|            </ul>
-    85|        </div>
-    86|    </nav>
-    87|
-    88|    <section class="about-section">
-    89|        <div class="container">
-    90|            <h2 class="section-title">👤 关于开发者</h2>
-    91|            <p class="section-subtitle">一名专注于自动化、AI应用与工业软件的开发者</p>
-    92|
-    93|            <div class="dev-profile">
-    94|                <div class="dev-avatar">👨‍💻</div>
-    95|                <div class="dev-info">
-    96|                    <h2>hill-121 (罗鹏)</h2>
-    97|                    <div class="title">职教培训讲师 · 软件开发者</div>
-    98|                    <div class="dev-bio">
-    99|                        拥有多年软件开发与职业教育培训经验，专注于将AI技术应用于工业场景。
-   100|                        擅长Python开发、多Agent系统设计、微信公众号自动化系统搭建。
-   101|                        目前致力于为职教培训、教学设备、仪器仪表销售提供软件解决方案。
-   102|                    </div>
-   103|                    <div class="skill-list">
-   104|                        <span class="skill-tag">Python</span>
-   105|                        <span class="skill-tag">AI Agent</span>
-   106|                        <span class="skill-tag">FastAPI</span>
-   107|                        <span class="skill-tag">TIA Portal</span>
-   108|                        <span class="skill-tag">编程编程</span>
-   109|                        <span class="skill-tag">微信生态开发</span>
-   110|                    </div>
-   111|                </div>
-   112|            </div>
-   113|
-   114|            <div class="dev-stats">
-   115|                <div class="stat-card">
-   116|                    <span class="stat-number">6+</span>
-   117|                    <span class="stat-label">软件项目</span>
-   118|                </div>
-   119|                <div class="stat-card">
-   120|                    <span class="stat-number">5+</span>
-   121|                    <span class="stat-label">年开发经验</span>
-   122|                </div>
-   123|                <div class="stat-card">
-   124|                    <span class="stat-number">3+</span>
-   125|                    <span class="stat-label">培训服务方向</span>
-   126|                </div>
-   127|            </div>
-   128|
-   129|            <div style="margin-top: 60px;">
-   130|                <h3>🎓 职业经历</h3>
-   131|                <div style="margin-top: 20px; line-height: 1.8;">
-   132|                    <p><strong>2020年至今</strong>：天津中工智能机器人有限公司 - 职教培训讲师</p>
-   133|                    <p style="margin-top: 12px;">主要服务：院校教师、培训机构、社会人员三类对象，提供定制化教具课程，帮助学员快速上手软件开发技术。</p>
-   134|                </div>
-   135|
-   136|                <h3 style="margin-top: 40px;">🛠️ 技术能力</h3>
-   137|                <div style="margin-top: 20px;">
-   138|                    <p><strong>编程语言：</strong>Python, JavaScript, SQL, 编程梯形图</p>
-   139|                    <p style="margin-top: 8px;"><strong>框架工具：</strong>FastAPI, Flask, Git, Docker</p>
-   140|                    <p style="margin-top: 8px;"><strong>工业软件：</strong>TIA Portal, SCADA, Modbus, OPC UA</p>
-   141|                    <p style="margin-top: 8px;"><strong>AI应用：</strong>Multi-Agent Systems, RPA, 内容自动化</p>
-   142|                </div>
-   143|
-   144|                <h3 style="margin-top: 40px;">📬 联系方式</h3>
-   145|                <div style="margin-top: 20px;">
-   146|                    <p><strong>GitHub：</strong><a href="https://github.com/hill121" style="color: var(--primary);">github.com/hill121</a></p>
-   147|                    <p style="margin-top: 8px;"><strong>邮箱：</strong>admin@devlab.dev</p>
-   148|                    <p style="margin-top: 8px;"><strong>作品集：</strong><a href="https://devlab.netlify.app" style="color: var(--primary);">devlab.netlify.app</a></p>
-   149|                </div>
-   150|            </div>
-   151|        </div>
-   152|    </section>
-   153|
-   154|    <footer class="footer">
-   155|        <div class="container">
-   156|            <p>© 2026 DevLab 程序设计实验室 | <a href="index.html" style="color: var(--primary);">返回首页</a></p>
-   157|        </div>
-   158|    </footer>
-   159|</body>
-   160|</html>
-   161|
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORJEX 卓铸 — 设备专家.职教培训</title>
+    <meta name="description" content="FORJEX卓铸，专注职教培训设备、教学仪器、工业机器人实训系统、PLC实训台、仪器仪表，服务多家院校，丰富产品型号，20年+行业经验。">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Noto Sans SC',sans-serif; line-height:1.6; color:#111827; }
+        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+        header { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+        .logo { font-size:1.5rem; font-weight:900; color:#2563eb; }
+        .nav-links { display:flex; gap:32px; list-style:none; }
+        .nav-links a { text-decoration:none; color:#4b5563; font-weight:500; }
+        .page-hero { background:linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color:#fff; padding:60px 0; text-align:center; }
+        .page-hero h1 { font-size:2.5rem; font-weight:900; margin-bottom:12px; }
+        .about-section { padding:80px 0; }
+        .section-title { text-align:center; font-size:2rem; font-weight:900; margin-bottom:48px; }
+        .about-content { max-width:900px; margin:0 auto; }
+        .about-block { margin-bottom:48px; }
+        .about-block h3 { font-size:1.5rem; font-weight:700; color:#2563eb; margin-bottom:16px; border-left:4px solid #2563eb; padding-left:12px; }
+        .about-block p { color:#4b5563; margin-bottom:16px; line-height:1.8; }
+        .about-block ul { list-style:none; padding:0; }
+        .about-block li { padding:8px 0; padding-left:24px; position:relative; color:#4b5563; }
+        .about-block li:before { content:"✓"; position:absolute; left:0; color:#2563eb; font-weight:bold; }
+        
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:32px; margin:48px 0; }
+        .stat-card { text-align:center; padding:32px; background:#f9fafb; border-radius:8px; }
+        .stat-number { font-size:2.5rem; font-weight:900; color:#2563eb; margin-bottom:8px; }
+        .stat-label { color:#4b5563; font-weight:500; }
+        
+        .competitor-section { background:#f9fafb; padding:80px 0; }
+        .competitor-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:24px; }
+        .competitor-card { background:#fff; padding:24px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+        .competitor-card h4 { font-size:1.2rem; font-weight:700; margin-bottom:12px; color:#111827; }
+        .competitor-card p { color:#4b5563; font-size:0.95rem; }
+        
+        footer { background:#111827; color:#fff; padding:48px 0; text-align:center; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">FORJEX</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products.html">产品中心</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>关于 FORJEX</h1>
+            <p>深耕职教培训设备领域，助力工业自动化人才培养</p>
+        </div>
+    </section>
+
+    <div class="about-section">
+        <div class="container">
+            <div class="about-content">
+                
+                <div class="about-block">
+                    <h3>公司简介</h3>
+                    <p>FORJEX 专注于职教培训设备、教学仪器和工业自动化仪表的研发、生产与销售。我们服务于高职院校、中职学校、技师学院和企业培训中心，提供从设备供应到实训方案设计的全方位服务。</p>
+                    <p>公司核心团队拥有十余年工业自动化和职业教育经验，深刻理解院校实训需求和企业用人标准，致力于搭建产学研一体化平台。</p>
+                
+                <div class="about-block" id="brand-story">
+                    <h3>品牌故事 · 卓铸</h3>
+                    <p>FORJEX 中文名"卓铸"，寓意<strong>卓越品质、专注职教、铸造未来</strong>。</p>
+                    <p>我们深信，职业教育是工业未来的基石。每一个实训台、每一套设备，都是为培养高素质技术人才而铸造。二十年来，我们坚持：</p>
+                    <ul>
+                        <li><strong>卓越</strong> — 对标国际标准，严控产品质量，确保每一台设备稳定可靠</li>
+                        <li><strong>专注</strong> — 深耕职教培训领域，理解院校需求，提供专业解决方案</li>
+                        <li><strong>铸造</strong> — 助力职业院校培养未来工匠，为中国制造铸造坚实人才基础</li>
+                    </ul>
+                    <p style="margin-top:24px; padding:16px; background:#eff6ff; border-radius:8px; border-left:4px solid #2563eb;">
+                        <strong>卓铸，不止于设备，更在于铸造未来。</strong>
+                    </p>
+                </div>
+
+                <div class="about-block">
+                    <h3>核心业务</h3>
+                    <ul>
+                        <li><strong>教学仪器与实训设备：</strong>PLC实训台、工业机器人工作站、液压气动装置、电工电子实验台</li>
+                        <li><strong>职教培训服务：</strong>实训基地建设、课程体系设计、师资培训、1+X证书配套设备</li>
+                        <li><strong>仪器仪表销售：</strong>流量计、变送器、传感器、分析仪器（含海外出口）</li>
+                        <li><strong>智能制造解决方案：</strong>柔性制造系统、MES系统集成、工业4.0实训模型</li>
+                        <li><strong>非标自动化设备：</strong>定制化自动化产线、专机设备、工装夹具设计制造</li>
+                    <div style="margin-top:16px; padding:16px; background:#f0f9ff; border-radius:8px; border-left:4px solid #2563eb;">
+                        <p style="font-weight:700; color:#1e40af; margin-bottom:8px;">非标自动化设备业务说明：</p>
+                        <p>我们为各行业客户提供定制化的非标自动化设备解决方案，涵盖自动化产线设计、专机设备研发、工装夹具制造等。通过深入了解客户的生产工艺和需求，我们提供从方案设计、设备制造、安装调试到售后维护的一站式服务，帮助客户提升生产效率、降低人工成本、保证产品质量。</p>
+                    </div>
+
+                    </ul>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">多家</div>
+                        <div class="stat-label">合作院校</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3000+</div>
+                        <div class="stat-label">实训设备交付</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">有</div>
+                        <div class="stat-label">海外客户</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">20年+</div>
+                        <div class="stat-label">行业经验</div>
+                    </div>
+                </div>
+
+                <div class="about-block">
+                    <h3>我们的优势</h3>
+                    <ul>
+                        <li><strong>模块化设计：</strong>设备采用模块化结构，可根据教学需求灵活配置</li>
+                        <li><strong>品牌兼容：</strong>支持西门子、三菱、欧姆龙等主流PLC品牌</li>
+                        <li><strong>课程配套：</strong>提供完整实训教材、PPT、视频教程</li>
+                        <li><strong>定制服务：</strong>根据院校专业特色，定制专属实训方案</li>
+                        <li><strong>技术支持：</strong>7×24小时技术热线，终身软件升级</li>
+                        <li><strong>价格优势：</strong>厂家直供，无中间环节，批量采购优惠</li>
+                    </ul>
+                </div>
+
+                <div class="about-block">
+                    <h3>联系我们</h3>
+                    <p>欢迎职业院校、企业培训中心、经销商洽谈合作！</p>
+                    <p><strong>电话：</strong>17725356520<br>
+                    <strong>邮箱：</strong>sales@forjex.is-a.dev<br>
+                    <strong>地址：</strong>XX省XX市XX区XX路XX号（待补充）</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <h3 style="margin-bottom:16px;">FORJEX — 职教培训设备专家</h3>
+            <p>联系人：罗老师<br>电话：17725356520<br>| 邮箱：sales@forjex.is-a.dev微信二维码：<br><img src="images/qrcode/wechat_luoshi17725356520.png" alt="微信二维码" style="width:120px; height:120px; margin:8px 0; border:1px solid #e5e7eb; border-radius:8px;"></p>
+            <p style="margin-top:24px; opacity:0.7;">© 2026 FORJEX 专业提供职教培训设备、教学仪器、仪器仪表</p>
+        </div>
+    </footer>
+</body>
+</html>

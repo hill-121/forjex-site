@@ -1,287 +1,366 @@
-     1|     1|<!DOCTYPE html>
-     2|     2|<html lang="zh-CN">
-     3|     3|<head>
-     4|     4|    <meta charset="UTF-8">
-     5|     5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     6|     6|    <title>DevLab — 程序设计实验室</title>
-     7|     7|    <meta name="description" content="DevLab 程序设计实验室，展示算法实现、自动化工具、编程实验等软件项目。">
-     8|     8|    <link rel="preconnect" href="https://fonts.googleapis.com">
-     9|     9|    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    10|    10|    <link rel="stylesheet" href="style.css">
-    11|    11|    <style>
-    12|    12|        .project-card {
-    13|    13|            background: var(--white);
-    14|    14|            border-radius: var(--radius-md);
-    15|    15|            padding: 24px;
-    16|    16|            margin-bottom: 20px;
-    17|    17|            box-shadow: var(--shadow);
-    18|    18|            transition: var(--transition);
-    19|    19|        }
-    20|    20|        .project-card:hover {
-    21|    21|            transform: translateY(-4px);
-    22|    22|            box-shadow: var(--shadow-lg);
-    23|    23|        }
-    24|    24|        .project-icon {
-    25|    25|            font-size: 2rem;
-    26|    26|            margin-bottom: 12px;
-    27|    27|        }
-    28|    28|        .project-title {
-    29|    29|            font-size: 1.25rem;
-    30|    30|            font-weight: 700;
-    31|    31|            margin-bottom: 8px;
-    32|    32|            color: var(--gray-900);
-    33|    33|        }
-    34|    34|        .project-desc {
-    35|    35|            color: var(--gray-600);
-    36|    36|            font-size: 0.9rem;
-    37|    37|            line-height: 1.6;
-    38|    38|            margin-bottom: 12px;
-    39|    39|        }
-    40|    40|        .project-tags {
-    41|    41|            display: flex;
-    42|    42|            flex-wrap: wrap;
-    43|    43|            gap: 6px;
-    44|    44|        }
-    45|    45|        .tag {
-    46|    46|            background: var(--primary-light);
-    47|    47|            color: var(--primary);
-    48|    48|            padding: 4px 10px;
-    49|    49|            border-radius: 12px;
-    50|    50|            font-size: 0.8rem;
-    51|    51|            font-weight: 500;
-    52|    52|        }
-    53|    53|        .projects-grid {
-    54|    54|            display: grid;
-    55|    55|            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    56|    56|            gap: 24px;
-    57|    57|            margin-top: 32px;
-    58|    58|        }
-    59|    59|    </style>
-    60|    60|</head>
-    61|    61|<body>
-    62|    62|    <!-- 导航栏 -->
-    63|    63|    <nav class="navbar" id="navbar">
-    64|    64|        <div class="container nav-container">
-    65|    65|            <a href="#" class="logo">
-    66|    66|                <span class="logo-icon">💻</span>
-    67|    67|                <span class="logo-text">DevLab <span style="font-size:.8rem;font-weight:400;opacity:.7">程序设计实验室</span></span>
-    68|    68|            </a>
-    69|    69|            <ul class="nav-links" id="navLinks">
-    70|    70|                <li><a href="#home">首页</a></li>
-    71|    71|                <li><a href="#projects">项目展示</a></li>
-    72|    72|                <li><a href="#skills">技术栈</a></li>
-    73|    73|                <li><a href="about.html">关于我</a></li>
-    74|    74|            </ul>
-    75|    75|            <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
-    76|    76|                <span></span><span></span><span></span>
-    77|    77|            </button>
-    78|    78|        </div>
-    79|    79|    </nav>
-    80|    80|
-    81|    81|    <!-- Hero 区域 -->
-    82|    82|    <section class="hero" id="home">
-    83|    83|        <div class="hero-bg">
-    84|    84|            <div class="hero-grid"></div>
-    85|    85|        </div>
-    86|    86|        <div class="container hero-content">
-    87|    87|            <div class="hero-badge">💻 程序设计实验室</div>
-    88|    88|            <h1>程序设计 · 算法实验 · 开源项目<span class="highlight">实验室</span></h1>
-    89|    89|            <p class="hero-desc">这里是我的软件项目作品集，涵盖多Agent系统、自动化工具、教学软件等方向，符合 is-a.dev 程序设计实验室要求。</p>
-    90|    90|            <div class="hero-actions">
-    91|    91|                <a href="#projects" class="btn btn-primary">查看项目</a>
-    92|    92|                <a href="https://github.com/hill121" class="btn btn-outline">GitHub</a>
-    93|    93|            </div>
-    94|    94|            
-    99|    99|                <div class="stat-item">
-   100|   100|                    <span class="stat-num">Python</span>
-   101|   101|                    <span class="stat-label">主要语言</span>
-   102|   102|                </div>
-   103|   103|                <div class="stat-item">
-   104|   104|                    <span class="stat-num">开源</span>
-   105|   105|                    <span class="stat-label">MIT许可</span>
-   106|   106|                </div>
-   107|   107|            </div>
-   108|   108|        </div>
-   109|   109|    </section>
-   110|   110|
-   111|   111|    <!-- 项目展示 -->
-   112|   112|    <section class="section" id="projects">
-   113|   113|        <div class="container">
-   114|   114|            <h2 class="section-title">🚀 程序设计实验</h2>
-   115|   115|            <p class="section-subtitle">以下是我的主要程序设计实验，均为开源可查</p>
-   116|   116|            
-   117|   117|            <div class="projects-grid">
-   118|   118|                <div class="project-card">
-   119|   119|                    <div class="project-icon">🤖</div>
-   120|   120|                    <img src="images/agent-icon.svg" alt="多Agent内容生产系统" style="width:100%;max-width:300px;margin-bottom:1rem;">
-                    <div class="project-title">多Agent内容生产系统</div>
-   121|   121|                    <div class="project-desc">基于Python的多Agent协作系统，包含采集菌、文案猫、画师鹰、动画鱼、发布猴五个Agent，实现自动化内容生产工作流。</div>
-   122|   122|                    <div class="project-tags">
-   123|   123|                        <span class="tag">Python</span>
-   124|   124|                        <span class="tag">AI Agent</span>
-   125|   125|                        <span class="tag">自动化</span>
-   126|   126|                    </div>
-   127|   127|                </div>
-   128|   128|
-   129|   129|                <div class="project-card">
-   130|   130|                    <div class="project-icon">💬</div>
-   131|   131|                    <img src="images/wechat-icon.svg" alt="微信公众号自动化系统" style="width:100%;max-width:300px;margin-bottom:1rem;">
-                    <div class="project-title">微信公众号自动化系统</div>
-   132|   132|                    <div class="project-desc">完整的微信公众号自动化解决方案，包含Markdown转HTML、图片优化、素材上传、Webhook服务器、定时任务等模块。</div>
-   133|   133|                    <div class="project-tags">
-   134|   134|                        <span class="tag">Python</span>
-   135|   135|                        <span class="tag">FastAPI</span>
-   136|   136|                        <span class="tag">WeChat API</span>
-   137|   137|                    </div>
-   138|   138|                </div>
-   139|   139|
-   140|   140|                <div class="project-card">
-   141|   141|                    <div class="project-icon">🎓</div>
-   142|   142|                    <img src="images/plc-icon.svg" alt="PLC教学资料管理系统" style="width:100%;max-width:300px;margin-bottom:1rem;">
-                    <div class="project-title">PLC教学资料管理系统</div>
-   143|   143|                    <div class="project-desc">编程教学辅助系统，提供算法可视化、代码示例生成、课件管理等功能的实验项目。</div>
-   144|   144|                    <div class="project-tags">
-   145|   145|                        <span class="tag">Python</span>
-   146|   146|                        <span class="tag">教育软件</span>
-   147|   147|                        <span class="tag">PLC</span>
-   148|   148|                    </div>
-   149|   149|                </div>
-   150|   150|
-   151|   151|                <div class="project-card">
-   152|   152|                    <div class="project-icon">📊</div>
-   153|   153|                    <img src="images/hero-bg.svg" alt="工业数据分析工具" style="width:100%;max-width:300px;margin-bottom:1rem;">
-                    <div class="project-title">工业数据分析工具</div>
-   154|   154|                    <div class="project-desc">数据采集与分析实验工具，支持多种协议，实现数据处理与可视化。</div>
-   155|   155|                    <div class="project-tags">
-   156|   156|                        <span class="tag">Python</span>
-   157|   157|                        <span class="tag">系统编程</span>
-   158|   158|                        <span class="tag">数据可视化</span>
-   159|   159|                    </div>
-   160|   160|                </div>
-   161|   161|
-   162|   162|                <div class="project-card">
-   163|   163|                    <div class="project-icon">🔧</div>
-   164|   164|                    <div class="project-title">Hermes Agent 技能开发</div>
-   165|   165|                    <div class="project-desc">为Hermes Agent开发多个技能插件，包括工业自动化内容生成、微信公众号自动化、OpenRouter模型选择等。</div>
-   166|   166|                    <div class="project-tags">
-   167|   167|                        <span class="tag">Python</span>
-   168|   168|                        <span class="tag">AI Agent</span>
-   169|   169|                        <span class="tag">Skill开发</span>
-   170|   170|                    </div>
-   171|   171|                </div>
-   172|   172|
-   173|   173|                <div class="project-card">
-   174|   174|                    <div class="project-icon">🌐</div>
-   175|   175|                    <div class="project-title">个人技术博客系统</div>
-   176|   176|                    <div class="project-desc">基于静态网站生成器的技术博客，涵盖工业自动化、软件开发、AI应用等领域的技术文章与教程。</div>
-   177|   177|                    <div class="project-tags">
-   178|   178|                        <span class="tag">HTML/CSS</span>
-   179|   179|                        <span class="tag">JavaScript</span>
-   180|   180|                        <span class="tag">静态网站</span>
-   181|   181|                    </div>
-   182|   182|                </div>
-   183|   183|            </div>
-   184|   184|        </div>
-   185|   185|    </section>
-   186|   186|
-   187|   187|    <!-- 技术栈 -->
-   188|   188|    
-   189|   189|    <!-- 项目截图 -->
-   190|   190|    <section class="section" id="screenshots">
-   191|   191|        <div class="container">
-   192|   192|            <h2 class="section-title">📸 项目截图与技术展示</h2>
-   193|   193|            <p class="section-subtitle">以下为各软件项目的实际界面与代码截图</p>
-   194|   194|            <div style="text-align: center; margin-top: 32px;">
-   195|   195|                <a href="screenshots.html" class="btn btn-primary">查看完整截图</a>
-   196|   196|            </div>
-   197|   197|        </div>
-   198|   198|    </section>
-   199|   199|
-   200|   200|    
-   201|   201|    <!-- 嵌套子域名架构 -->
-   202|   202|    <section class="section" style="background: var(--gray-50);">
-   203|   203|        <div class="container">
-   204|   204|            <h2 class="section-title">🌐 嵌套子域名架构</h2>
-   205|   205|            <p class="section-subtitle">符合 is-a.dev 要求的嵌套子域名设计</p>
-   206|   206|            <div style="margin-top: 32px;">
-   207|   207|                <div style="background: var(--white); padding: 24px; border-radius: var(--radius-md); margin-bottom: 16px;">
-   208|   208|                    <h3 style="color: var(--primary);">agent.devlab.is-a.dev</h3>
-   209|   209|                    <p>指向多Agent系统（采集菌、文案猫、画师鹰、动画鱼、发布猴）</p>
-   210|   210|                </div>
-   211|   211|                <div style="background: var(--white); padding: 24px; border-radius: var(--radius-md); margin-bottom: 16px;">
-   212|   212|                    <h3 style="color: var(--primary);">wechat.devlab.is-a.dev</h3>
-   213|   213|                    <p>指向微信公众号自动化系统（Markdown转换、素材上传、Webhook）</p>
-   214|   214|                </div>
-   215|   215|                <div style="background: var(--white); padding: 24px; border-radius: var(--radius-md);">
-   216|   216|                    <h3 style="color: var(--primary);">plc.devlab.is-a.dev</h3>
-   217|   217|                    <p>指向PLC教学工具（TIA Portal项目、梯形图代码生成）</p>
-   218|   218|                </div>
-   219|   219|            </div>
-   220|   220|        </div>
-   221|   221|    </section>
-   222|   222|
-   223|   223|<section class="section" id="skills" style="background: var(--gray-50);">
-   224|   224|        <div class="container">
-   225|   225|            <h2 class="section-title">🛠️ 技术栈</h2>
-   226|   226|            <p class="section-subtitle">以下是我在项目中使用的技术栈和工具</p>
-   227|   227|            
-   228|   228|            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 32px;">
-   229|   229|                <div class="project-card">
-   230|   230|                    <div class="project-title">编程语言</div>
-   231|   231|                    <div class="project-desc">
-   232|   232|                        Python, JavaScript, SQL, HTML/CSS, PLC梯形图
-   233|   233|                    </div>
-   234|   234|                </div>
-   235|   235|                <div class="project-card">
-   236|   236|                    <div class="project-title">框架与工具</div>
-   237|   237|                    <div class="project-desc">
-   238|   238|                        FastAPI, Flask, Git, Docker, TIA Portal
-   239|   239|                    </div>
-   240|   240|                </div>
-   241|   241|                <div class="project-card">
-   242|   242|                    <div class="project-title">开发工具</div>
-   243|   243|                    <div class="project-desc">
-   244|   244|                        TIA Portal, SCADA, Modbus, OPC UA, Industrial IoT
-   245|   245|                    </div>
-   246|   246|                </div>
-   247|   247|                <div class="project-card">
-   248|   248|                    <div class="project-title">AI与自动化</div>
-   249|   249|                    <div class="project-desc">
-   250|   250|                        Multi-Agent Systems, AI Content Generation, RPA
-   251|   251|                    </div>
-   252|   252|                </div>
-   253|   253|            </div>
-   254|   254|        </div>
-   255|   255|    </section>
-   256|   256|
-   257|   257|    <!-- 开源贡献 -->
-   258|   258|    <section class="section">
-   259|   259|        <div class="container" style="text-align: center;">
-   260|   260|            <h2 class="section-title">🌟 开源贡献</h2>
-   261|   261|            <p class="section-subtitle">所有项目源码已开源在 GitHub</p>
-   262|   262|            <div style="margin-top: 32px;">
-   263|   263|                <a href="https://github.com/hill121" class="btn btn-primary" style="margin-right: 12px;">GitHub: hill121</a>
-   264|   264|                <a href="https://devlab.is-a.dev" class="btn btn-outline">域名: devlab.is-a.dev</a>
-   265|   265|            </div>
-   266|   266|        </div>
-   267|   267|    </section>
-   268|   268|
-   269|   269|    <!-- Footer -->
-   270|   270|    <footer class="footer">
-   271|   271|        <div class="container">
-   272|   272|            <p>© 2026 DevLab 程序设计实验室 | 符合 is-a.dev 程序设计实验室要求</p>
-   273|   273|            <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.7;">
-   274|   274|                本站为个人程序设计实验室，所有项目开源可查 | 
-   275|   275|                <a href="https://github.com/hill121" style="color: var(--primary);">GitHub</a> | 
-   276|   276|                <a href="https://devlab.netlify.app" style="color: var(--primary);">Netlify</a>
-   277|   277|            </p>
-   278|   278|                <p>联系邮箱：<a href="mailto:admin@devlab.dev" style="color: var(--primary);">admin@devlab.dev</a></p>
-   279|   279|        <p>© 2026 DevLab 程序设计实验室 | <a href="index.html" style="color: var(--primary);">返回首页</a></p>
-   280|   280|    </div>
-   281|   281|</footer>
-   282|   282|
-   283|   283|    <script src="script.js"></script>
-   284|   284|</body>
-   285|   285|</html>
-   286|   286|
-<!-- rebuild:20260506013622 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORJEX 卓铸 — 设备专家.职教培训</title>
+    <meta name="description" content="FORJEX卓铸，专注职教培训设备、教学仪器、工业机器人实训系统、PLC实训台、仪器仪表，服务多家院校，丰富产品型号，20年+行业经验。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #dbeafe;
+            --gray-900: #111827;
+            --gray-600: #4b5563;
+            --gray-300: #d1d5db;
+            --gray-100: #f3f4f6;
+            --white: #ffffff;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Noto Sans SC', -apple-system, sans-serif; line-height:1.6; color:var(--gray-900); background:var(--white); }
+        .container { max-width:1400px; margin:0 auto; padding:0 20px; }
+        
+        /* Header */
+        header { background:var(--white); box-shadow:var(--shadow); position:sticky; top:0; z-index:100; }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+        .logo { font-size:1.8rem; font-weight:900; color:var(--primary); }
+        .nav-links { display:flex; gap:32px; list-style:none; }
+        .nav-links a { text-decoration:none; color:var(--gray-600); font-weight:500; transition:var(--transition); }
+        .nav-links a:hover { color:var(--primary); }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #3b82f6 100%);
+            color:var(--white); padding:100px 0; text-align:center;
+            position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+            background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,112C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom / cover no-repeat;
+        }
+        .hero-content { position:relative; z-index:1; }
+        .hero h1 { font-size:3.5rem; font-weight:900; margin-bottom:20px; text-shadow:0 2px 4px rgba(0,0,0,0.2); }
+        .hero p { font-size:1.35rem; margin-bottom:16px; opacity:0.95; max-width:800px; margin-left:auto; margin-right:auto; }
+        .hero-stats { display:flex; justify-content:center; gap:60px; margin-top:40px; flex-wrap:wrap; }
+        .hero-stat { text-align:center; }
+        .hero-stat-number { font-size:2.5rem; font-weight:900; display:block; }
+        .hero-stat-label { font-size:1rem; opacity:0.9; }
+        .btn-group { display:flex; gap:16px; justify-content:center; margin-top:32px; flex-wrap:wrap; }
+        .btn {
+            display:inline-block; padding:14px 36px; border-radius:var(--radius-md);
+            font-weight:700; font-size:1.1rem; transition:var(--transition); text-decoration:none;
+        }
+        .btn-primary { background:var(--white); color:var(--primary); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.2); }
+        .btn-secondary { background:rgba(255,255,255,0.2); color:var(--white); border:2px solid rgba(255,255,255,0.5); }
+        .btn-secondary:hover { background:rgba(255,255,255,0.3); }
+        
+        /* Business */
+        .business { padding:100px 0; background:var(--gray-100); }
+        .section-title { text-align:center; font-size:2.5rem; font-weight:900; margin-bottom:16px; }
+        .section-subtitle { text-align:center; color:var(--gray-600); font-size:1.1rem; margin-bottom:60px; }
+        .business-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(350px, 1fr)); gap:40px; }
+        .business-card {
+            background:var(--white); border-radius:var(--radius-lg); padding:40px;
+            box-shadow:var(--shadow); transition:var(--transition); position:relative; overflow:hidden;
+            min-height: 420px; display: flex; flex-direction: column;
+        }
+        .business-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:4px;
+            background:linear-gradient(90deg, var(--primary), #3b82f6);
+        }
+        .business-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+        .business-icon { font-size:3rem; margin-bottom:20px; }
+        .business-card h3 { font-size:1.8rem; font-weight:700; margin-bottom:16px; color:var(--gray-900); }
+        .business-card p { color:var(--gray-600); margin-bottom:20px; line-height:1.8; flex-grow:1; }
+        .business-card ul { list-style:none; padding:0; }
+        .business-card li {
+            padding:10px 0; border-bottom:1px solid var(--gray-300); color:var(--gray-600);
+            padding-left:24px; position:relative;
+        }
+        .business-card li::before {
+            content:'✓'; position:absolute; left:0; color:var(--primary); font-weight:bold;
+        }
+        .business-card li:last-child { border-bottom:none; }
+        
+        /* Products Preview */
+        .products-preview { padding:100px 0; }
+        .product-carousel { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; margin-top:48px; }
+        .product-mini-card {
+            background:var(--white); border:1px solid var(--gray-300); border-radius:var(--radius-md);
+            padding:24px; text-align:center; transition:var(--transition);
+        }
+        .product-mini-card:hover { border-color:var(--primary); box-shadow:var(--shadow); transform:translateY(-4px); }
+        .product-mini-icon { font-size:2.5rem; margin-bottom:12px; }
+        .product-mini-card h4 { font-size:1.1rem; font-weight:700; margin-bottom:8px; color:var(--gray-900); }
+        .product-mini-card p { font-size:0.9rem; color:var(--gray-600); }
+        
+        /* Competitors */
+        .competitors { padding:100px 0; background:var(--gray-100); }
+        .competitor-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:24px; margin-top:48px; }
+        .competitor-card {
+            background:var(--white); padding:32px; border-radius:var(--radius-md); box-shadow:var(--shadow);
+            text-align:center; transition:var(--transition);
+        }
+        .competitor-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+        .competitor-card h4 { font-size:1.3rem; font-weight:700; margin-bottom:12px; color:var(--gray-900); }
+        .competitor-card p { color:var(--gray-600); font-size:0.95rem; line-height:1.8; }
+        .competitor-tag {
+            display:inline-block; background:var(--primary-light); color:var(--primary);
+            padding:4px 12px; border-radius:20px; font-size:0.85rem; font-weight:600; margin-top:12px;
+        }
+        
+        /* CTA */
+        .cta {
+            background:linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color:var(--white); padding:80px 0; text-align:center;
+        }
+        .cta h2 { font-size:2.5rem; font-weight:900; margin-bottom:16px; }
+        .cta p { font-size:1.2rem; margin-bottom:32px; opacity:0.9; }
+        
+        /* Footer */
+        footer { background:var(--gray-900); color:var(--white); padding:60px 0 40px; }
+        .footer-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:40px; margin-bottom:40px; }
+        .footer-col h4 { font-size:1.2rem; font-weight:700; margin-bottom:16px; }
+        .footer-col ul { list-style:none; padding:0; }
+        .footer-col li { padding:8px 0; color:#9ca3af; }
+        .footer-col a { color:#9ca3af; text-decoration:none; transition:var(--transition); }
+        .footer-col a:hover { color:var(--white); }
+        .footer-bottom { text-align:center; padding-top:32px; border-top:1px solid #374151; color:#6b7280; font-size:0.9rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">FORJEX 卓铸</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="products-full.html">产品中心</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+            设备专家
+            <span style="display:inline-block; width:8px; height:8px; background:rgba(255,255,255,0.9); border-radius:50%; flex-shrink:0;"></span>
+            职教培训
+        </h1>
+            <p style="font-size:1.2rem; margin:16px 0; color:rgba(255,255,255,0.9);">卓越品质 · 专注职教 · 铸造未来</p>
+            <p>服务多家院校 · 丰富产品型号 · 一站式实训解决方案</p>
+            <p>工业机器人 | PLC实训台 | 液压气动 | 智能制造 | 仪器仪表 | 非标自动化</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">多家</span>
+                    <span class="hero-stat-label">合作院校</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">丰富</span>
+                    <span class="hero-stat-label">产品型号</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">20年+</span>
+                    <span class="hero-stat-label">行业经验</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">有</span>
+                    <span class="hero-stat-label">海外客户</span>
+                </div>
+            </div>
+            <div class="btn-group">
+                <a href="products-full.html" class="btn btn-primary">查看全部产品</a>
+                <a href="#contact" class="btn btn-secondary">获取方案报价</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Business -->
+    <section class="business" id="business">
+        <div class="container">
+            <h2 class="section-title">核心业务板块</h2>
+            <p class="section-subtitle">深耕职教培训领域，提供全方位实训设备与解决方案</p>
+            <div class="business-grid">
+                <!-- 1. 教学仪器 -->
+                <div class="business-card">
+                    <div class="business-icon">🔧</div>
+                    <h3>教具与教学仪器</h3>
+                    <p>提供完整的职教实训设备解决方案，覆盖从基础电工到智能制造的全链条。</p>
+                    <ul>
+                        <li>PLC实训台（西门子、三菱、欧姆龙）</li>
+                        <li>工业机器人实训系统（ABB、FANUC、KUKA）</li>
+                        <li>液压与气动实训装置</li>
+                        <li>电工电子实验台</li>
+                        <li>智能制造生产线模型</li>
+                        <li>人工智能与网络安全实训室</li>
+                    </ul>
+                </div>
+                
+                <!-- 2. 职教培训 -->
+                <div class="business-card">
+                    <div class="business-icon">🎓</div>
+                    <h3>职教培训服务</h3>
+                    <p>面向多层次的职业培训体系，从设备供应到课程设计的全方位服务。</p>
+                    <ul>
+                        <li>高职院校实训基地建设</li>
+                        <li>中职学校设备配套</li>
+                        <li>技师学院定制化方案</li>
+                        <li>企业内训与技术提升</li>
+                        <li>1+X证书实训设备</li>
+                        <li>技能竞赛专项设备</li>
+                    </ul>
+                </div>
+                
+                <!-- 3. 仪器仪表 -->
+                <div class="business-card">
+                    <div class="business-icon">📊</div>
+                    <h3>仪器仪表销售</h3>
+                    <p>工业自动化仪表及出口贸易，提供高精度过程控制仪表。</p>
+                    <ul>
+                        <li>流量计（电磁、涡街、涡轮、超声波）</li>
+                        <li>压力/温度变送器（智能型，HART协议）</li>
+                        <li>液位计（磁翻板、雷达、差压）</li>
+                        <li>分析仪器与传感器</li>
+                        <li>工业控制系统集成</li>
+                        <li>海外出口贸易服务</li>
+                    </ul>
+                </div>
+
+                <!-- 4. 非标自动化设备 -->
+                <div class="business-card">
+                    <div class="business-icon">⚙️</div>
+                    <h3>非标自动化设备</h3>
+                    <p>定制化自动化解决方案，满足特定生产需求</p>
+                    <ul>
+                        <li>定制化自动化产线设计与集成</li>
+                        <li>专机设备研发与制造（组装机、检测机、包装机）</li>
+                        <li>工装夹具设计制造（定位夹具、检测夹具、焊接夹具）</li>
+                        <li>自动化检测与控制系统（视觉检测、数据采集、PLC控制）</li>
+                        <li>产线升级改造服务（旧线自动化改造、效率提升）</li>
+                        <li>非标设备维护与技术服务</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview -->
+    <section class="products-preview">
+        <div class="container">
+            <h2 class="section-title">产品中心</h2>
+            <p class="section-subtitle">5大类别 · 丰富型号 · 全面覆盖职教实训需求</p>
+            <div class="product-carousel">
+                <div class="product-mini-card">
+                    <div class="product-mini-icon">🤖</div>
+                    <h4>工业机器人设备</h4>
+                    <p>12款型号 · 负载3-20kg · 6轴/SCARA/协作机器人</p>
+                </div>
+                <div class="product-mini-card">
+                    <div class="product-mini-icon">⚡</div>
+                    <h4>电气及自动化</h4>
+                    <p>10款型号 · PLC/单片机/过程控制/光机电一体化</p>
+                </div>
+                <div class="product-mini-card">
+                    <div class="product-mini-icon">🔩</div>
+                    <h4>机械及自动化</h4>
+                    <p>7款型号 · 液压气动/数控/楼宇智能化</p>
+                </div>
+                <div class="product-mini-card">
+                    <div class="product-mini-icon">🚗</div>
+                    <h4>新能源汽车</h4>
+                    <p>8款型号 · 混合动力/氢能源/智能网联</p>
+                </div>
+                <div class="product-mini-card">
+                    <div class="product-mini-icon">🤖</div>
+                    <h4>人工智能与网络</h4>
+                    <p>9款型号 · AI实训室/网络安全/数据采集</p>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:48px;">
+                <a href="products-full.html" class="btn btn-primary">查看完整产品目录（46+型号）</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>联系我们获取详细资料</h2>
+            <p>免费提供产品手册、方案设计、现场演示</p>
+            <div class="btn-group">
+                <a href="tel:17725356520" class="btn btn-primary">拨打 17725356520</a>
+                <a href="mailto:sales@forjex.is-a.dev" class="btn btn-secondary">邮箱联系</a>
+            </div>
+            <p style="margin-top:24px; font-size:0.95rem; opacity:0.8;">
+                联系人：罗老师<br>
+                电话：17725356520<br>
+                微信二维码：<br>
+                <img src="images/qrcode/wechat_luoshi17725356520.png" alt="微信二维码" style="width:120px; height:120px; margin:8px 0; border:1px solid #e5e7eb; border-radius:8px;"><br>
+                邮箱：sales@forjex.is-a.dev<br>
+                地址：XX省XX市XX区XX路XX号（待补充）
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>产品中心</h4>
+                    <ul>
+                        <li><a href="products-full.html">工业机器人设备</a></li>
+                        <li><a href="products-full.html">电气及自动化实训</a></li>
+                        <li><a href="products-full.html">机械及自动化</a></li>
+                        <li><a href="products-full.html">新能源汽车实训</a></li>
+                        <li><a href="products-full.html">人工智能与网络</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>核心业务</h4>
+                    <ul>
+                        <li>教学仪器与实训设备</li>
+                        <li>职教培训服务</li>
+                        <li>仪器仪表销售</li>
+                        <li>智能制造解决方案</li>
+                        <li>海外出口贸易</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="about.html">公司简介</a></li>
+                        <li><a href="about.html">竞品对标</a></li>
+                        <li><a href="about.html">公司优势</a></li>
+                        <li>联系我们</li>
+                        <li>人才招聘</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li>邮箱：sales@forjex.is-a.dev</li>
+                        <li>微信：罗工自动化教室</li>
+                        <li>地址：XX省XX市XX区</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 FORJEX 卓铸 设备专家 | 工业机器人 | PLC实训 | 智能制造 | 仪器仪表</p>
+                <p style="margin-top:8px;">服务多家院校 · 丰富产品型号 · 20年+行业经验</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
