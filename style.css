@@ -797,3 +797,24 @@ img { max-width: 100%; display: block; }
 
     .footer-grid { grid-template-columns: 1fr; gap: 24px; }
 }
+
+@media (max-width: 480px) {
+    .container { padding: 0 12px; }
+    .hero h1 { font-size: 1.6rem; }
+    .hero-desc { font-size: .95rem; }
+    .hero-stats { gap: 16px; }
+    .stat-num { font-size: 1.3rem; }
+    .stat-label { font-size: .75rem; }
+    .btn { padding: 12px 24px; font-size: .9rem; }
+    .section { padding: 40px 0; }
+    .section-header h2 { font-size: 1.4rem; }
+    .section-header p { font-size: .9rem; }
+    .product-grid { gap: 16px; }
+    .product-card { padding: 24px 16px; }
+    .card-icon { font-size: 2rem; }
+    .product-card h3 { font-size: 1.1rem; }
+    .adv-card { padding: 24px 16px; }
+    .adv-num { font-size: 2rem; }
+    .case-card { padding: 20px; }
+    .contact-form { padding: 20px; }
+}
