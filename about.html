@@ -38,7 +38,12 @@
         .competitor-card h4 { font-size:1.2rem; font-weight:700; margin-bottom:12px; color:#111827; }
         .competitor-card p { color:#4b5563; font-size:0.95rem; }
         
-        footer { background:#111827; color:#fff; padding:48px 0; text-align:center; }
+        .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; margin-top:20px; }
+        .contact-item { padding:16px; background:#f9fafb; border-radius:8px; }
+        .contact-item strong { display:block; margin-bottom:8px; color:#1e40af; }
+        .contact-item p { margin:0; color:#4b5563; font-size:0.95rem; }
+        .contact-item a { color:#2563eb; text-decoration:none; }
+        .contact-item a:hover { text-decoration:underline; }
         /* ===== Mobile Responsive ===== */
         .mobile-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
         .mobile-toggle span { display:block; width:24px; height:2px; background:#111827; }
@@ -147,12 +152,28 @@
                     </ul>
                 </div>
 
-                <div class="about-block">
+                <div class="about-block" id="contact">
                     <h3>联系我们</h3>
                     <p>欢迎职业院校、企业培训中心、经销商洽谈合作！</p>
-                    <p><strong>电话：</strong>17725356520<br>
-                    <strong>邮箱：</strong>sales@forjex.is-a.dev<br>
-                    <strong>地址：</strong>XX省XX市XX区XX路XX号（待补充）</p>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <strong>📞 电话</strong>
+                            <p><a href="tel:17725356520">17725356520</a>（罗老师）</p>
+                        </div>
+                        <div class="contact-item">
+                            <strong>📧 邮箱</strong>
+                            <p><a href="mailto:sales@forjex.is-a.dev">sales@forjex.is-a.dev</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <strong>💬 微信</strong>
+                            <p>罗工自动化教室</p>
+                            <img src="images/qrcode/wechat_luoshi17725356520.png" alt="微信二维码" style="width:100px; height:100px; margin-top:8px; border:1px solid #e5e7eb; border-radius:8px;">
+                        </div>
+                        <div class="contact-item">
+                            <strong>📍 地址</strong>
+                            <p>XX省XX市XX区XX路XX号（待补充）</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
