@@ -113,6 +113,21 @@
         .footer-col a { color:#9ca3af; text-decoration:none; transition:var(--transition); }
         .footer-col a:hover { color:var(--white); }
         .footer-bottom { text-align:center; padding-top:24px; border-top:1px solid #374151; color:#6b7280; font-size:0.85rem; }
+        /* ===== Mobile Responsive ===== */
+        .mobile-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
+        .mobile-toggle span { display:block; width:24px; height:2px; background:#111827; }
+        @media (max-width: 768px) {
+            .container { padding:0 14px; }
+            .mobile-toggle { display:flex; }
+            .nav-links { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; gap:0; padding:0; box-shadow:0 4px 12px rgba(0,0,0,0.1); z-index:99; }
+            .nav-links.open { display:flex; }
+            .nav-links li { border-bottom:1px solid #e5e7eb; }
+            .nav-links a { display:block; padding:14px 20px; font-size:1rem; }
+        }
+        @media (max-width: 480px) {
+            .container { padding:0 12px; }
+        }
+
     </style>
 </head>
 <body>
@@ -120,7 +135,8 @@
     <header>
         <nav class="container">
             <div class="logo">FORJEX 卓铸</div>
-            <ul class="nav-links">
+            <button class="mobile-toggle" id="mobileToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">首页</a></li>
                 <li><a href="products.html">产品中心</a></li>
                 <li><a href="about.html">关于我们</a></li>
@@ -309,5 +325,17 @@
             </div>
         </div>
     </footer>
+    <!-- Mobile menu toggle -->
+    <script>
+    (function(){
+        var toggle = document.getElementById('mobileToggle');
+        var nav = document.getElementById('navLinks');
+        if(toggle && nav){
+            toggle.addEventListener('click', function(){ nav.classList.toggle('open'); });
+            nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
+        }
+    })();
+    </script>
+
 </body>
 </html>
