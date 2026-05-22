@@ -3,22 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FORJEX 卓铸 — 设备专家.职教培训</title>
-    <meta name="description" content="FORJEX卓铸，专注职教培训设备、教学仪器、工业机器人实训系统、PLC实训台、仪器仪表，服务多家院校，丰富产品型号，20年+行业经验。">
+    <title>关于我们 — FORJEX 卓铸</title>
+    <meta name="description" content="FORJEX卓铸，专注职教培训设备、教学仪器、仪器仪表，20年+行业经验，服务多家院校。">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <style>
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:'Noto Sans SC',sans-serif; line-height:1.6; color:#111827; }
-        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
-        header { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
-        nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
-        .logo { font-size:1.5rem; font-weight:900; color:#2563eb; }
-        .nav-links { display:flex; gap:32px; list-style:none; }
-        .nav-links a { text-decoration:none; color:#4b5563; font-weight:500; }
         .page-hero { background:linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color:#fff; padding:60px 0; text-align:center; }
         .page-hero h1 { font-size:2.5rem; font-weight:900; margin-bottom:12px; }
+        .page-hero p { font-size:1.15rem; opacity:0.9; }
+        .breadcrumb { background:#f9fafb; padding:12px 0; font-size:0.9rem; border-bottom:1px solid #e5e7eb; }
+        .breadcrumb a { color:#2563eb; text-decoration:none; }
+        .breadcrumb span { color:#6b7280; margin:0 8px; }
         .about-section { padding:80px 0; }
-        .section-title { text-align:center; font-size:2rem; font-weight:900; margin-bottom:48px; }
+        .about-section-alt { background:#f9fafb; padding:80px 0; }
         .about-content { max-width:900px; margin:0 auto; }
         .about-block { margin-bottom:48px; }
         .about-block h3 { font-size:1.5rem; font-weight:700; color:#2563eb; margin-bottom:16px; border-left:4px solid #2563eb; padding-left:12px; }
@@ -26,44 +23,47 @@
         .about-block ul { list-style:none; padding:0; }
         .about-block li { padding:8px 0; padding-left:24px; position:relative; color:#4b5563; }
         .about-block li:before { content:"✓"; position:absolute; left:0; color:#2563eb; font-weight:bold; }
-        
-        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:32px; margin:48px 0; }
-        .stat-card { text-align:center; padding:32px; background:#f9fafb; border-radius:8px; }
-        .stat-number { font-size:2.5rem; font-weight:900; color:#2563eb; margin-bottom:8px; }
+        .highlight-box { margin-top:24px; padding:20px; background:#eff6ff; border-radius:8px; border-left:4px solid #2563eb; }
+        .highlight-box strong { color:#1e40af; }
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:24px; margin:48px 0; }
+        .stat-card { text-align:center; padding:32px 20px; background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); border:1px solid #e5e7eb; transition:all 0.3s; }
+        .stat-card:hover { transform:translateY(-4px); box-shadow:0 10px 15px rgba(0,0,0,0.1); border-color:#2563eb; }
+        .stat-number { font-size:2.2rem; font-weight:900; color:#2563eb; margin-bottom:8px; }
         .stat-label { color:#4b5563; font-weight:500; }
-        
-        .competitor-section { background:#f9fafb; padding:80px 0; }
-        .competitor-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:24px; }
-        .competitor-card { background:#fff; padding:24px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
-        .competitor-card h4 { font-size:1.2rem; font-weight:700; margin-bottom:12px; color:#111827; }
-        .competitor-card p { color:#4b5563; font-size:0.95rem; }
-        
-        .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; margin-top:20px; }
-        .contact-item { padding:16px; background:#f9fafb; border-radius:8px; }
-        .contact-item strong { display:block; margin-bottom:8px; color:#1e40af; }
+        .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px; margin-top:24px; }
+        .contact-item { padding:20px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb; }
+        .contact-item strong { display:block; margin-bottom:8px; color:#1e40af; font-size:1.05rem; }
         .contact-item p { margin:0; color:#4b5563; font-size:0.95rem; }
         .contact-item a { color:#2563eb; text-decoration:none; }
         .contact-item a:hover { text-decoration:underline; }
-
-        /* Footer */
-        footer { background:var(--gray-900); color:var(--white); padding:32px 0; text-align:center; }
-        footer p { font-size:0.85rem; }
-
-        /* ===== Mobile Responsive ===== */
-        .mobile-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
-        .mobile-toggle span { display:block; width:24px; height:2px; background:#111827; }
+        .brand-story { background:linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); padding:32px; border-radius:12px; margin-bottom:48px; }
+        .brand-story h3 { font-size:1.8rem; margin-bottom:16px; }
+        .brand-values { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:24px; }
+        .brand-value-card { text-align:center; padding:28px 20px; background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+        .brand-value-icon { font-size:2.5rem; margin-bottom:12px; }
+        .brand-value-card h4 { font-size:1.2rem; font-weight:700; margin-bottom:8px; color:#111827; }
+        .brand-value-card p { color:#6b7280; font-size:0.9rem; }
+        .cta-about { background:linear-gradient(135deg, #1e40af 0%, #2563eb 100%); color:#fff; padding:60px 0; text-align:center; margin-top:60px; border-radius:12px; }
+        .cta-about h2 { font-size:2rem; font-weight:900; margin-bottom:12px; }
+        .cta-about p { font-size:1.1rem; margin-bottom:24px; opacity:0.9; }
+        .cta-about .btn-group { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+        .btn { display:inline-block; padding:13px 32px; border-radius:8px; font-weight:700; font-size:1.05rem; transition:all 0.3s; text-decoration:none; }
+        .btn-white { background:#fff; color:#2563eb; }
+        .btn-white:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.2); }
+        .btn-outline-white { background:rgba(255,255,255,0.2); color:#fff; border:2px solid rgba(255,255,255,0.5); }
+        .btn-outline-white:hover { background:rgba(255,255,255,0.3); }
         @media (max-width: 768px) {
-            .container { padding:0 14px; }
-            .mobile-toggle { display:flex; }
-            .nav-links { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; gap:0; padding:0; box-shadow:0 4px 12px rgba(0,0,0,0.1); z-index:99; }
-            .nav-links.open { display:flex; }
-            .nav-links li { border-bottom:1px solid #e5e7eb; }
-            .nav-links a { display:block; padding:14px 20px; font-size:1rem; }
+            .page-hero { padding:40px 0; }
+            .page-hero h1 { font-size:1.6rem; }
+            .about-section, .about-section-alt { padding:40px 0; }
+            .about-block h3 { font-size:1.2rem; }
+            .brand-values { grid-template-columns:1fr; }
+            .stats-grid { grid-template-columns:repeat(2, 1fr); gap:16px; }
+            .stat-number { font-size:1.8rem; }
+            .cta-about h2 { font-size:1.4rem; }
+            .cta-about .btn-group { flex-direction:column; align-items:center; }
+            .btn { width:100%; max-width:280px; }
         }
-        @media (max-width: 480px) {
-            .container { padding:0 12px; }
-        }
-
     </style>
 </head>
 <body>
@@ -86,43 +86,46 @@
         </div>
     </section>
 
-    <div class="about-section" id="contact">
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">首页</a><span>/</span><span style="color:#111827;">关于我们</span>
+        </div>
+    </div>
+
+    <!-- 公司简介 -->
+    <section class="about-section">
         <div class="container">
             <div class="about-content">
-                
                 <div class="about-block">
                     <h3>公司简介</h3>
-                    <p>FORJEX 专注于职教培训设备、教学仪器和工业自动化仪表的研发、生产与销售。我们服务于高职院校、中职学校、技师学院和企业培训中心，提供从设备供应到实训方案设计的全方位服务。</p>
-                    <p>公司核心团队拥有十余年工业自动化和职业教育经验，深刻理解院校实训需求和企业用人标准，致力于搭建产学研一体化平台。</p>
-                
-                <div class="about-block" id="brand-story">
-                    <h3>品牌故事 · 卓铸</h3>
-                    <p>FORJEX 中文名"卓铸"，寓意<strong>卓越品质、专注创造、铸造未来</strong>。</p>
-                    <p>我们深信，职业教育是工业未来的基石。每一个实训台、每一套设备，都是为培养高素质技术人才而铸造。二十年来，我们坚持：</p>
-                    <ul>
-                        <li><strong>卓越</strong> — 对标国际标准，严控产品质量，确保每一台设备稳定可靠</li>
-                        <li><strong>专注</strong> — 深耕职教培训领域，理解院校需求，提供专业解决方案</li>
-                        <li><strong>铸造</strong> — 助力职业院校培养未来工匠，为中国制造铸造坚实人才基础</li>
-                    </ul>
-                    <p style="margin-top:24px; padding:16px; background:#eff6ff; border-radius:8px; border-left:4px solid #2563eb;">
-                        <strong>卓铸，不止于设备，更在于铸造未来。</strong>
-                    </p>
+                    <p>FORJEX 卓铸专注于职教培训设备、教学仪器和工业自动化仪表的研发、生产与销售。我们服务于高职院校、中职学校、技师学院和企业培训中心，提供从设备供应到实训方案设计的全方位服务。</p>
+                    <p>公司核心团队拥有二十余年工业自动化和职业教育经验，深刻理解院校实训需求和企业用人标准，致力于搭建产学研一体化平台，为中国制造培养高素质技术人才。</p>
                 </div>
 
-                <div class="about-block">
-                    <h3>核心业务</h3>
-                    <ul>
-                        <li><strong>教学仪器与实训设备：</strong>PLC实训台、工业机器人工作站、液压气动装置、电工电子实验台</li>
-                        <li><strong>职教培训服务：</strong>实训基地建设、课程体系设计、师资培训、1+X证书配套设备</li>
-                        <li><strong>仪器仪表销售：</strong>流量计、变送器、传感器、分析仪器（含海外出口）</li>
-                        <li><strong>智能制造解决方案：</strong>柔性制造系统、MES系统集成、工业4.0实训模型</li>
-                        <li><strong>非标自动化设备：</strong>定制化自动化产线、专机设备、工装夹具设计制造</li>
-                    <div style="margin-top:16px; padding:16px; background:#f0f9ff; border-radius:8px; border-left:4px solid #2563eb;">
-                        <p style="font-weight:700; color:#1e40af; margin-bottom:8px;">非标自动化设备业务说明：</p>
-                        <p>我们为各行业客户提供定制化的非标自动化设备解决方案，涵盖自动化产线设计、专机设备研发、工装夹具制造等。通过深入了解客户的生产工艺和需求，我们提供从方案设计、设备制造、安装调试到售后维护的一站式服务，帮助客户提升生产效率、降低人工成本、保证产品质量。</p>
+                <div class="brand-story">
+                    <h3>品牌故事 · 卓铸</h3>
+                    <p>FORJEX 中文名"卓铸"，寓意<strong>卓越品质、专注创造、铸造未来</strong>。</p>
+                    <p style="margin-top:16px;">我们深信，职业教育是工业未来的基石。每一个实训台、每一套设备，都是为培养高素质技术人才而铸造。二十年来，我们坚持：</p>
+                    <div class="brand-values">
+                        <div class="brand-value-card">
+                            <div class="brand-value-icon">🏆</div>
+                            <h4>卓越品质</h4>
+                            <p>对标国际标准，严控产品质量，确保每一台设备稳定可靠</p>
+                        </div>
+                        <div class="brand-value-card">
+                            <div class="brand-value-icon">🎯</div>
+                            <h4>专注领域</h4>
+                            <p>深耕职教培训领域，理解院校需求，提供专业解决方案</p>
+                        </div>
+                        <div class="brand-value-card">
+                            <div class="brand-value-icon">🔨</div>
+                            <h4>铸造未来</h4>
+                            <p>助力职业院校培养未来工匠，为中国制造铸造坚实人才基础</p>
+                        </div>
                     </div>
-
-                    </ul>
+                    <div class="highlight-box" style="margin-top:24px;">
+                        <strong>卓铸，不止于设备，更在于铸造未来。</strong>
+                    </div>
                 </div>
 
                 <div class="stats-grid">
@@ -143,7 +146,52 @@
                         <div class="stat-label">行业经验</div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- 核心业务 -->
+    <section class="about-section-alt">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-block">
+                    <h3>核心业务</h3>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+                    <div style="background:#fff; padding:28px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); border:1px solid #e5e7eb;">
+                        <div style="font-size:2rem; margin-bottom:12px;">🔧</div>
+                        <h4 style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">教学仪器与实训设备</h4>
+                        <p style="color:#6b7280; font-size:0.95rem;">PLC实训台、工业机器人工作站、液压气动装置、电工电子实验台、智能制造产线模型</p>
+                    </div>
+                    <div style="background:#fff; padding:28px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); border:1px solid #e5e7eb;">
+                        <div style="font-size:2rem; margin-bottom:12px;">🎓</div>
+                        <h4 style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">职教培训服务</h4>
+                        <p style="color:#6b7280; font-size:0.95rem;">实训基地建设、课程体系设计、师资培训、1+X证书配套设备、技能竞赛专项设备</p>
+                    </div>
+                    <div style="background:#fff; padding:28px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); border:1px solid #e5e7eb;">
+                        <div style="font-size:2rem; margin-bottom:12px;">📊</div>
+                        <h4 style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">仪器仪表销售</h4>
+                        <p style="color:#6b7280; font-size:0.95rem;">流量计、变送器、传感器、分析仪器，含海外出口贸易服务</p>
+                    </div>
+                    <div style="background:#fff; padding:28px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); border:1px solid #e5e7eb;">
+                        <div style="font-size:2rem; margin-bottom:12px;">⚙️</div>
+                        <h4 style="font-size:1.15rem; font-weight:700; margin-bottom:8px;">非标自动化设备</h4>
+                        <p style="color:#6b7280; font-size:0.95rem;">定制化自动化产线、专机设备研发、工装夹具设计制造、产线升级改造</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top:24px;">
+                    <strong style="color:#1e40af; display:block; margin-bottom:8px;">非标自动化设备业务说明：</strong>
+                    <p style="color:#4b5563;">我们为各行业客户提供定制化的非标自动化设备解决方案，涵盖自动化产线设计、专机设备研发、工装夹具制造等。通过深入了解客户的生产工艺和需求，我们提供从方案设计、设备制造、安装调试到售后维护的一站式服务，帮助客户提升生产效率、降低人工成本、保证产品质量。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的优势 -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
                 <div class="about-block">
                     <h3>我们的优势</h3>
                     <ul>
@@ -155,7 +203,14 @@
                         <li><strong>价格优势：</strong>厂家直供，无中间环节，批量采购优惠</li>
                     </ul>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- 联系我们 -->
+    <section class="about-section-alt">
+        <div class="container">
+            <div class="about-content">
                 <div class="about-block" id="contact">
                     <h3>联系我们</h3>
                     <p>欢迎职业院校、企业培训中心、经销商洽谈合作！</p>
@@ -171,7 +226,6 @@
                         <div class="contact-item">
                             <strong>💬 微信</strong>
                             <p>罗工自动化教室</p>
-                            <img src="images/qrcode/wechat_luoshi17725356520.png" alt="微信二维码" style="width:100px; height:100px; margin-top:8px; border:1px solid #e5e7eb; border-radius:8px;">
                         </div>
                         <div class="contact-item">
                             <strong>📍 地址</strong>
@@ -181,14 +235,63 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="container">
+        <div class="cta-about">
+            <h2>获取详细资料</h2>
+            <p>免费提供产品手册、方案设计、现场演示</p>
+            <div class="btn-group">
+                <a href="tel:17725356520" class="btn btn-white">📞 电话咨询</a>
+                <a href="products.html" class="btn btn-outline-white">📋 查看产品</a>
+            </div>
+        </div>
     </div>
 
-    <footer>
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container">
-            <p style="opacity:0.7;">© 2026 FORJEX 卓铸 — 专业提供职教培训设备、教学仪器、仪器仪表</p>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>FORJEX 卓铸</h4>
+                    <p>专业提供职教培训设备、教学仪器、仪器仪表，服务多家院校，20年+行业经验。</p>
+                </div>
+                <div class="footer-col">
+                    <h4>产品分类</h4>
+                    <ul>
+                        <li><a href="products.html#industrial-robot">工业机器人设备</a></li>
+                        <li><a href="products.html#electrical-automation">电气及自动化</a></li>
+                        <li><a href="products.html#mechanical-automation">机械及自动化</a></li>
+                        <li><a href="products.html#new-energy">新能源汽车</a></li>
+                        <li><a href="products.html#ai-network">人工智能与网络</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">产品中心</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="about.html#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li>📞 <a href="tel:17725356520">17725356520</a></li>
+                        <li>✉️ <a href="mailto:sales@forjex.is-a.dev">sales@forjex.is-a.dev</a></li>
+                        <li>📍 天津市</li>
+                        <li>💬 微信：罗工自动化教室</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 FORJEX 卓铸 — 专业提供职教培训设备、教学仪器、仪器仪表</p>
+            </div>
         </div>
     </footer>
-    <!-- Mobile menu toggle -->
+
     <script>
     (function(){
         var toggle = document.getElementById('mobileToggle');
@@ -199,6 +302,5 @@
         }
     })();
     </script>
-
 </body>
 </html>

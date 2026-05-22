@@ -818,3 +818,126 @@ img { max-width: 100%; display: block; }
     .case-card { padding: 20px; }
     .contact-form { padding: 20px; }
 }
+
+/* ===== New Index: Hero Banner ===== */
+.hero-banner { position:relative; overflow:hidden; }
+.banner-slides { position:relative; width:100%; min-height:520px; }
+.banner-slide { position:absolute; inset:0; display:flex; align-items:center; opacity:0; transition:opacity 0.6s ease; pointer-events:none; }
+.banner-slide.active { opacity:1; pointer-events:auto; }
+.banner-content { max-width:1200px; margin:0 auto; padding:60px 20px; color:#fff; }
+.banner-content h1 { font-size:3rem; font-weight:900; margin-bottom:16px; }
+.banner-tagline { font-size:1.3rem; margin-bottom:8px; opacity:0.95; }
+.banner-desc { font-size:1rem; margin-bottom:28px; opacity:0.85; max-width:600px; line-height:1.8; }
+.banner-stats { display:flex; gap:40px; margin-bottom:28px; flex-wrap:wrap; }
+.banner-stat { text-align:center; }
+.banner-stat .num { font-size:2rem; font-weight:900; display:block; margin-bottom:4px; }
+.banner-stat .lbl { font-size:0.85rem; opacity:0.85; }
+.banner-btns { display:flex; gap:16px; flex-wrap:wrap; }
+.btn-white { background:#fff; color:#2563eb; display:inline-block; padding:13px 32px; border-radius:8px; font-weight:700; font-size:1.05rem; transition:all 0.3s; text-decoration:none; }
+.btn-white:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.2); }
+.btn-outline-white { background:rgba(255,255,255,0.2); color:#fff; border:2px solid rgba(255,255,255,0.5); display:inline-block; padding:13px 32px; border-radius:8px; font-weight:700; font-size:1.05rem; transition:all 0.3s; text-decoration:none; }
+.btn-outline-white:hover { background:rgba(255,255,255,0.3); }
+.banner-dots { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); display:flex; gap:10px; z-index:10; }
+.banner-dots .dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.4); cursor:pointer; transition:all 0.3s; border:none; padding:0; }
+.banner-dots .dot.active { background:#fff; transform:scale(1.2); }
+.banner-prev, .banner-next { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.15); color:#fff; border:none; cursor:pointer; font-size:1.1rem; z-index:10; transition:all 0.3s; display:flex; align-items:center; justify-content:center; }
+.banner-prev:hover, .banner-next:hover { background:rgba(255,255,255,0.3); }
+.banner-prev { left:20px; }
+.banner-next { right:20px; }
+
+/* Case cards */
+.case-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; }
+.case-card { background:#fff; border-radius:12px; padding:28px; box-shadow:0 1px 3px rgba(0,0,0,0.1); border:1px solid #e5e7eb; transition:all 0.3s; }
+.case-card:hover { transform:translateY(-4px); box-shadow:0 10px 15px rgba(0,0,0,0.1); }
+.case-icon { font-size:2.5rem; margin-bottom:12px; }
+.case-card h4 { font-size:1.15rem; font-weight:700; margin-bottom:8px; }
+.case-card p { color:#6b7280; font-size:0.9rem; line-height:1.6; margin-bottom:12px; }
+.case-tags { display:flex; gap:8px; flex-wrap:wrap; }
+.case-tags span { padding:4px 12px; background:#eff6ff; color:#2563eb; border-radius:20px; font-size:0.8rem; font-weight:500; }
+
+/* Brand grid */
+.brand-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; }
+.brand-item { background:#fff; padding:16px 28px; border-radius:8px; font-weight:600; color:#4b5563; border:1px solid #e5e7eb; transition:all 0.3s; font-size:0.95rem; }
+.brand-item:hover { border-color:#2563eb; color:#2563eb; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+
+/* Footer columns */
+.footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.1); }
+.footer-col h4 { color:#fff; font-size:1rem; font-weight:700; margin-bottom:16px; }
+.footer-col p { font-size:0.9rem; line-height:1.7; color:rgba(255,255,255,0.6); }
+.footer-col ul { list-style:none; padding:0; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:rgba(255,255,255,0.5); text-decoration:none; transition:all 0.3s; font-size:0.9rem; }
+.footer-col a:hover { color:#fff; }
+.footer-bottom { padding:24px 0; text-align:center; font-size:0.85rem; color:rgba(255,255,255,0.4); }
+
+/* Section alt background */
+.section-alt { background:#f9fafb; }
+.section { padding:80px 0; }
+.section-title { text-align:center; font-size:2.2rem; font-weight:900; margin-bottom:12px; color:#111827; }
+.section-subtitle { text-align:center; color:#6b7280; font-size:1.05rem; margin-bottom:48px; }
+
+/* Business grid */
+.business-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:28px; }
+.business-card { background:#fff; border-radius:12px; padding:32px; box-shadow:0 1px 3px rgba(0,0,0,0.1); transition:all 0.3s; position:relative; overflow:hidden; border:1px solid #e5e7eb; }
+.business-card:hover { transform:translateY(-6px); box-shadow:0 10px 15px rgba(0,0,0,0.1); }
+.business-icon { font-size:2.5rem; margin-bottom:14px; }
+.business-card h3 { font-size:1.4rem; font-weight:700; margin-bottom:10px; color:#111827; }
+.business-card p { color:#6b7280; margin-bottom:14px; line-height:1.7; font-size:0.95rem; }
+.business-card ul { list-style:none; padding:0; }
+.business-card li { padding:7px 0; border-bottom:1px solid #e5e7eb; color:#4b5563; padding-left:20px; position:relative; font-size:0.9rem; }
+.business-card li:before { content:'✓'; position:absolute; left:0; color:#2563eb; font-weight:bold; }
+.business-card li:last-child { border-bottom:none; }
+
+/* Product mini cards */
+.product-carousel { display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
+.product-mini-card { background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:20px 12px; text-align:center; transition:all 0.3s; text-decoration:none; color:inherit; display:block; }
+.product-mini-card:hover { border-color:#2563eb; box-shadow:0 4px 12px rgba(0,0,0,0.1); transform:translateY(-4px); }
+.product-mini-icon { font-size:2rem; margin-bottom:8px; }
+.product-mini-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:4px; color:#111827; }
+.product-mini-card p { font-size:0.8rem; color:#6b7280; line-height:1.5; }
+
+/* CTA */
+.cta { background:linear-gradient(135deg, #1e40af 0%, #2563eb 100%); color:#fff; padding:64px 0; text-align:center; }
+.cta h2 { font-size:2rem; font-weight:900; margin-bottom:12px; }
+.cta p { font-size:1.1rem; margin-bottom:24px; opacity:0.9; }
+.cta-row { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+/* Hero dot */
+.hero-line { display:inline; }
+.hero-dot { display:inline-block; width:8px; height:8px; background:rgba(255,255,255,0.9); border-radius:50%; margin:0 12px; vertical-align:middle; }
+
+/* Container */
+.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* Logo */
+.logo { font-size:1.8rem; font-weight:900; color:#2563eb; text-decoration:none; }
+
+/* ===== Responsive for new elements ===== */
+@media (max-width: 768px) {
+    .banner-slides { min-height:420px; }
+    .banner-content h1 { font-size:1.8rem; }
+    .banner-stats { gap:20px; }
+    .banner-stat .num { font-size:1.4rem; }
+    .banner-btns { flex-direction:column; align-items:flex-start; gap:12px; }
+    .btn-white, .btn-outline-white { padding:11px 24px; font-size:0.95rem; }
+    .banner-prev { left:10px; width:36px; height:36px; }
+    .banner-next { right:10px; width:36px; height:36px; }
+    .case-grid { grid-template-columns:1fr; }
+    .brand-grid { gap:10px; }
+    .brand-item { padding:12px 18px; font-size:0.85rem; }
+    .footer-grid { grid-template-columns:1fr 1fr; gap:24px; }
+    .business-grid { grid-template-columns:1fr; }
+    .product-carousel { grid-template-columns:repeat(2, 1fr); }
+    .cta-row { flex-direction:column; }
+}
+@media (max-width: 480px) {
+    .banner-content h1 { font-size:1.5rem; }
+    .banner-desc { font-size:0.85rem; }
+    .footer-grid { grid-template-columns:1fr; }
+    .product-carousel { grid-template-columns:repeat(2, 1fr); gap:10px; }
+    .product-mini-card { padding:14px 8px; }
+    .product-mini-icon { font-size:1.5rem; }
+    .product-mini-card h4 { font-size:0.8rem; }
+    .business-card { padding:20px; }
+    .business-card h3 { font-size:1.1rem; }
+}
