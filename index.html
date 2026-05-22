@@ -7,151 +7,7 @@
     <meta name="description" content="FORJEX卓铸，专注职教培训设备、教学仪器、工业机器人实训系统、PLC实训台、仪器仪表，服务多家院校，丰富产品型号，20年+行业经验。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --primary-light: #dbeafe;
-            --gray-900: #111827;
-            --gray-600: #4b5563;
-            --gray-300: #d1d5db;
-            --gray-100: #f3f4f6;
-            --white: #ffffff;
-            --shadow: 0 1px 3px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
-            --radius-md: 8px;
-            --radius-lg: 12px;
-            --transition: all 0.3s ease;
-        }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family: 'Noto Sans SC', -apple-system, sans-serif; line-height:1.6; color:var(--gray-900); background:var(--white); }
-        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
-
-        /* Header */
-        header { background:var(--white); box-shadow:var(--shadow); position:sticky; top:0; z-index:100; }
-        nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
-        .logo { font-size:1.8rem; font-weight:900; color:var(--primary); }
-        .nav-links { display:flex; gap:32px; list-style:none; }
-        .nav-links a { text-decoration:none; color:var(--gray-600); font-weight:500; transition:var(--transition); }
-        .nav-links a:hover { color:var(--primary); }
-        .mobile-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
-        .mobile-toggle span { display:block; width:24px; height:2px; background:var(--gray-900); transition:var(--transition); }
-
-        /* Hero */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #3b82f6 100%);
-            color:var(--white); padding:80px 0 70px;
-        }
-        .hero-inner { max-width:1200px; margin:0 auto; padding:0 20px; text-align:left; }
-        .hero h1 { font-size:3rem; font-weight:900; margin-bottom:16px; }
-        .hero h1 .hero-line { display:inline; }
-        .hero h1 .hero-dot { display:inline-block; width:8px; height:8px; background:rgba(255,255,255,0.9); border-radius:50%; margin:0 12px; vertical-align:middle; }
-        .hero .tagline { font-size:1.3rem; margin-bottom:10px; opacity:0.95; }
-        .hero .sub { font-size:1rem; margin-bottom:36px; opacity:0.85; line-height:1.8; max-width:700px; }
-        .hero-stats { display:flex; gap:48px; margin-bottom:36px; flex-wrap:wrap; }
-        .hero-stat { text-align:center; }
-        .hero-stat-number { font-size:2.2rem; font-weight:900; display:block; margin-bottom:4px; }
-        .hero-stat-label { font-size:0.9rem; opacity:0.85; }
-        .btn-group { display:flex; gap:16px; flex-wrap:wrap; }
-        .btn { display:inline-block; padding:13px 32px; border-radius:var(--radius-md); font-weight:700; font-size:1.05rem; transition:var(--transition); text-decoration:none; }
-        .btn-primary { background:var(--white); color:var(--primary); }
-        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.2); }
-        .btn-secondary { background:rgba(255,255,255,0.2); color:var(--white); border:2px solid rgba(255,255,255,0.5); }
-        .btn-secondary:hover { background:rgba(255,255,255,0.3); }
-
-        /* Section 通用 */
-        .section { padding:80px 0; }
-        .section-alt { background:var(--gray-100); }
-        .section-title { text-align:center; font-size:2.2rem; font-weight:900; margin-bottom:12px; }
-        .section-subtitle { text-align:center; color:var(--gray-600); font-size:1.05rem; margin-bottom:48px; }
-
-        /* 核心业务 - 2x2 */
-        .business-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:28px; }
-        .business-card {
-            background:var(--white); border-radius:var(--radius-lg); padding:32px;
-            box-shadow:var(--shadow); transition:var(--transition); position:relative; overflow:hidden;
-        }
-        .business-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--primary), #3b82f6); }
-        .business-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
-        .business-icon { font-size:2.5rem; margin-bottom:14px; }
-        .business-card h3 { font-size:1.4rem; font-weight:700; margin-bottom:10px; color:var(--gray-900); }
-        .business-card p { color:var(--gray-600); margin-bottom:14px; line-height:1.7; font-size:0.95rem; }
-        .business-card ul { list-style:none; padding:0; }
-        .business-card li { padding:7px 0; border-bottom:1px solid var(--gray-300); color:var(--gray-600); padding-left:20px; position:relative; font-size:0.9rem; }
-        .business-card li::before { content:'✓'; position:absolute; left:0; color:var(--primary); font-weight:bold; }
-        .business-card li:last-child { border-bottom:none; }
-
-        /* 产品中心 */
-        .product-carousel { display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
-        .product-mini-card {
-            background:var(--white); border:1px solid var(--gray-300); border-radius:var(--radius-md);
-            padding:20px 12px; text-align:center; transition:var(--transition); text-decoration:none; color:inherit; display:block;
-        }
-        .product-mini-card:hover { border-color:var(--primary); box-shadow:var(--shadow); transform:translateY(-4px); }
-        .product-mini-icon { font-size:2rem; margin-bottom:8px; }
-        .product-mini-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:4px; color:var(--gray-900); }
-        .product-mini-card p { font-size:0.8rem; color:var(--gray-600); line-height:1.5; }
-
-        /* CTA */
-        .cta { background:linear-gradient(135deg, var(--primary-dark), var(--primary)); color:var(--white); padding:64px 0; text-align:center; }
-        .cta h2 { font-size:2rem; font-weight:900; margin-bottom:12px; }
-        .cta p { font-size:1.1rem; margin-bottom:24px; opacity:0.9; }
-        .cta-row { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
-        .cta-info { font-size:0.95rem; opacity:0.85; }
-
-        /* Footer */
-        footer { background:var(--gray-900); color:var(--white); padding:32px 0; text-align:center; }
-        footer p { font-size:0.85rem; }
-
-        /* ===== Responsive ===== */
-        @media (min-width: 769px) {
-            .hero h1 .hero-line { display:inline; }
-            .hero h1 .hero-dot { margin:0 16px; vertical-align:middle; }
-        }
-        @media (max-width: 768px) {
-            .container { padding:0 16px; }
-            .mobile-toggle { display:flex; }
-            .nav-links { display:none; position:absolute; top:100%; left:0; right:0; background:var(--white); flex-direction:column; gap:0; padding:0; box-shadow:var(--shadow); z-index:99; }
-            .nav-links.open { display:flex; }
-            .nav-links li { border-bottom:1px solid var(--gray-300); }
-            .nav-links a { display:block; padding:14px 20px; font-size:1rem; }
-            .hero { padding:50px 0 40px; }
-            .hero h1 { font-size:1.6rem; }
-            .hero h1 .hero-line { display:inline; }
-            .hero h1 .hero-dot { display:inline-block; margin:0 10px; vertical-align:middle; }
-            .hero p { font-size:0.85rem; padding:0 8px; }
-            .hero-stats { gap:20px; }
-            .hero-stat-number { font-size:1.3rem; }
-            .hero-stat-label { font-size:0.75rem; }
-            .btn-group { flex-direction:column; align-items:center; gap:12px; }
-            .btn { width:100%; max-width:280px; padding:12px 24px; font-size:0.95rem; }
-            .section-title { font-size:1.3rem; }
-            .section-subtitle { font-size:0.8rem; margin-bottom:32px; }
-            .business-grid { grid-template-columns:1fr; gap:16px; }
-            .business-card { padding:24px; }
-            .business-card h3 { font-size:1.1rem; }
-            .business-card li { font-size:0.8rem; }
-            .product-carousel { grid-template-columns:repeat(2, 1fr); gap:12px; }
-            .product-mini-card { padding:16px 12px; }
-            .product-mini-icon { font-size:1.6rem; }
-            .product-mini-card h4 { font-size:0.8rem; }
-            .product-mini-card p { font-size:0.7rem; }
-            .cta { padding:48px 0; }
-            .cta h2 { font-size:1.2rem; }
-            .footer-grid { grid-template-columns:1fr; gap:24px; }
-        }
-        @media (max-width: 480px) {
-            .logo { font-size:1.4rem; }
-            .hero h1 { font-size:1.5rem; }
-            .hero p { font-size:0.85rem; }
-            .hero-stats { gap:16px; }
-            .hero-stat-number { font-size:1.3rem; }
-            .hero-stat-label { font-size:0.75rem; }
-            .business-card { padding:20px; }
-            .product-carousel { grid-template-columns:repeat(2, 1fr); gap:8px; }
-            .product-mini-card { padding:12px 8px; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Header -->
@@ -167,27 +23,56 @@
         </nav>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-inner">
-            <h1>
-                <span class="hero-line">设备专家</span>
-                <span class="hero-dot"></span>
-                <span class="hero-line">职教培训</span>
-            </h1>
-            <p class="tagline">卓越品质 · 铸造未来</p>
-            <p class="sub">工业机器人 | PLC实训台 | 液压气动 | 智能制造 | 仪器仪表 | 非标自动化</p>
-            <div class="hero-stats">
-                <div class="hero-stat"><span class="hero-stat-number">多家</span><span class="hero-stat-label">合作院校</span></div>
-                <div class="hero-stat"><span class="hero-stat-number">丰富</span><span class="hero-stat-label">产品型号</span></div>
-                <div class="hero-stat"><span class="hero-stat-number">20年+</span><span class="hero-stat-label">行业经验</span></div>
-                <div class="hero-stat"><span class="hero-stat-number">有</span><span class="hero-stat-label">海外客户</span></div>
+    <!-- Hero Banner (参考 zgzn 轮播结构) -->
+    <section class="hero-banner">
+        <div class="banner-slides">
+            <div class="banner-slide active" style="background:linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);">
+                <div class="banner-content">
+                    <h1><span class="hero-line">设备专家</span><span class="hero-dot"></span><span class="hero-line">职教培训</span></h1>
+                    <p class="banner-tagline">卓越品质 · 铸造未来</p>
+                    <p class="banner-desc">工业机器人 | PLC实训台 | 液压气动 | 智能制造 | 仪器仪表 | 非标自动化</p>
+                    <div class="banner-stats">
+                        <div class="banner-stat"><span class="num">多家</span><span class="lbl">合作院校</span></div>
+                        <div class="banner-stat"><span class="num">3000+</span><span class="lbl">设备交付</span></div>
+                        <div class="banner-stat"><span class="num">20年+</span><span class="lbl">行业经验</span></div>
+                        <div class="banner-stat"><span class="num">有</span><span class="lbl">海外客户</span></div>
+                    </div>
+                    <div class="banner-btns">
+                        <a href="products.html" class="btn btn-white">查看产品</a>
+                        <a href="about.html#contact" class="btn btn-outline-white">获取方案报价</a>
+                    </div>
+                </div>
             </div>
-            <div class="btn-group">
-                <a href="products.html" class="btn btn-primary">查看产品</a>
-                <a href="#contact" class="btn btn-secondary">获取方案报价</a>
+            <div class="banner-slide" style="background:linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%);">
+                <div class="banner-content">
+                    <h1>工业机器人实训系统</h1>
+                    <p class="banner-tagline">从基础教学到智能制造产线</p>
+                    <p class="banner-desc">六轴机器人 | 协作机器人 | 焊接/喷涂工作站 | 数字孪生 | MES集成</p>
+                    <div class="banner-btns">
+                        <a href="products.html#industrial-robot" class="btn btn-white">了解详情</a>
+                        <a href="about.html#contact" class="btn btn-outline-white">咨询方案</a>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-slide" style="background:linear-gradient(135deg, #9333ea 0%, #a855f7 50%, #c084fc 100%);">
+                <div class="banner-content">
+                    <h1>智能网联汽车实训</h1>
+                    <p class="banner-tagline">新能源汽车 · 智能网联 · 氢能源</p>
+                    <p class="banner-desc">线控底盘 | 激光雷达 | 毫米波雷达 | 视觉传感器 | 智能驾驶</p>
+                    <div class="banner-btns">
+                        <a href="products.html#new-energy" class="btn btn-white">了解详情</a>
+                        <a href="about.html#contact" class="btn btn-outline-white">咨询方案</a>
+                    </div>
+                </div>
             </div>
         </div>
+        <div class="banner-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+        <button class="banner-prev">&#10094;</button>
+        <button class="banner-next">&#10095;</button>
     </section>
 
     <!-- 核心业务 2x2 -->
@@ -252,7 +137,7 @@
         </div>
     </section>
 
-    <!-- 产品中心 -->
+    <!-- 产品中心 (参考 zgzn 产品展示结构) -->
     <section class="section">
         <div class="container">
             <h2 class="section-title">产品中心</h2>
@@ -287,22 +172,112 @@
         </div>
     </section>
 
+    <!-- 客户案例 (参考 zgzn 解决方案板块) -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">客户案例</h2>
+            <p class="section-subtitle">服务全国多所职业院校，助力智能制造人才培养</p>
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-icon">🏫</div>
+                    <h4>高职院校实训基地</h4>
+                    <p>为多所高职院校建设工业机器人、PLC、智能制造实训基地，提供从方案设计到设备安装的一站式服务。</p>
+                    <div class="case-tags"><span>工业机器人</span><span>PLC实训</span><span>智能制造</span></div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🔬</div>
+                    <h4>中职学校技能竞赛</h4>
+                    <p>配套技能竞赛专项设备，助力学生在省级、国家级技能大赛中取得优异成绩。</p>
+                    <div class="case-tags"><span>技能竞赛</span><span>电气安装</span><span>数控维修</span></div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🏭</div>
+                    <h4>企业培训中心</h4>
+                    <p>为企业培训中心提供定制化实训设备，帮助企业提升员工技能水平，实现产教融合。</p>
+                    <div class="case-tags"><span>企业培训</span><span>产教融合</span><span>定制化</span></div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🌍</div>
+                    <h4>海外出口项目</h4>
+                    <p>产品远销海外，为国际市场提供高质量的职教培训设备和仪器仪表解决方案。</p>
+                    <div class="case-tags"><span>海外出口</span><span>仪器仪表</span><span>国际化</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌合作 (参考 zgzn 合作伙伴板块) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">合作品牌</h2>
+            <p class="section-subtitle">兼容主流工业品牌，确保教学与产业无缝对接</p>
+            <div class="brand-grid">
+                <div class="brand-item">西门子</div>
+                <div class="brand-item">三菱</div>
+                <div class="brand-item">欧姆龙</div>
+                <div class="brand-item">FANUC</div>
+                <div class="brand-item">ABB</div>
+                <div class="brand-item">KUKA</div>
+                <div class="brand-item">广数</div>
+                <div class="brand-item">E+H</div>
+                <div class="brand-item">横河</div>
+                <div class="brand-item">霍尼韦尔</div>
+                <div class="brand-item">Cisco</div>
+                <div class="brand-item">华为</div>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta">
         <div class="container">
             <h2>获取详细资料</h2>
             <p>免费提供产品手册、方案设计、现场演示</p>
             <div class="cta-row">
-                <a href="tel:17725356520" class="btn btn-primary">📞 17725356520</a>
-                <a href="mailto:sales@forjex.is-a.dev" class="btn btn-secondary">✉️ 邮箱联系</a>
-                <a href="about.html" class="btn btn-secondary">更多联系方式</a>
+                <a href="tel:17725356520" class="btn btn-white">📞 17725356520</a>
+                <a href="mailto:sales@forjex.is-a.dev" class="btn btn-outline-white">✉️ 邮箱联系</a>
+                <a href="about.html" class="btn btn-outline-white">更多联系方式</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
+    <!-- Footer (参考 zgzn 多列 footer) -->
+    <footer class="footer">
         <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>FORJEX 卓铸</h4>
+                    <p>专业提供职教培训设备、教学仪器、仪器仪表，服务多家院校，20年+行业经验。</p>
+                </div>
+                <div class="footer-col">
+                    <h4>产品分类</h4>
+                    <ul>
+                        <li><a href="products.html#industrial-robot">工业机器人设备</a></li>
+                        <li><a href="products.html#electrical-automation">电气及自动化</a></li>
+                        <li><a href="products.html#mechanical-automation">机械及自动化</a></li>
+                        <li><a href="products.html#new-energy">新能源汽车</a></li>
+                        <li><a href="products.html#ai-network">人工智能与网络</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">产品中心</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="about.html#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li>📞 <a href="tel:17725356520">17725356520</a></li>
+                        <li>✉️ <a href="mailto:sales@forjex.is-a.dev">sales@forjex.is-a.dev</a></li>
+                        <li>📍 天津市</li>
+                        <li>💬 微信：罗工自动化教室</li>
+                    </ul>
+                </div>
+            </div>
             <div class="footer-bottom">
                 <p>© 2026 FORJEX 卓铸 — 专业提供职教培训设备、教学仪器、仪器仪表</p>
             </div>
@@ -311,12 +286,41 @@
 
     <script>
     (function(){
+        // Mobile menu
         var toggle = document.getElementById('mobileToggle');
         var nav = document.getElementById('navLinks');
         if(toggle && nav){
             toggle.addEventListener('click', function(){ nav.classList.toggle('open'); });
             nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
         }
+        // Banner slideshow
+        var slides = document.querySelectorAll('.banner-slide');
+        var dots = document.querySelectorAll('.banner-dots .dot');
+        var prevBtn = document.querySelector('.banner-prev');
+        var nextBtn = document.querySelector('.banner-next');
+        var currentSlide = 0;
+        var slideInterval;
+        function showSlide(n){
+            slides.forEach(function(s){ s.classList.remove('active'); });
+            dots.forEach(function(d){ d.classList.remove('active'); });
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        function nextSlide(){ showSlide(currentSlide + 1); }
+        function prevSlide(){ showSlide(currentSlide - 1); }
+        function startInterval(){ slideInterval = setInterval(nextSlide, 5000); }
+        function stopInterval(){ clearInterval(slideInterval); }
+        dots.forEach(function(dot){
+            dot.addEventListener('click', function(){
+                stopInterval();
+                showSlide(parseInt(this.dataset.index));
+                startInterval();
+            });
+        });
+        if(prevBtn) prevBtn.addEventListener('click', function(){ stopInterval(); prevSlide(); startInterval(); });
+        if(nextBtn) nextBtn.addEventListener('click', function(){ stopInterval(); nextSlide(); startInterval(); });
+        startInterval();
     })();
     </script>
 </body>
