@@ -99,14 +99,43 @@
         .modal-spec-item:last-child { border-bottom:none; }
 
     
-        .sidebar-submenu { list-style:none; padding:0; margin:4px 0 8px 20px; display:none; }
-        .sidebar-submenu.open { display:block; }
+        
+        
+        
+        
+        
+                                
+    
+        details.cat-group { margin-bottom:4px; }
+        details.cat-group > summary { list-style:none; cursor:pointer; }
+        details.cat-group > summary::-webkit-details-marker { display:none; }
+        details.cat-group > summary::before { content:'▾'; display:inline-block; margin-right:6px; font-size:0.8rem; color:#9ca3af; transition:transform 0.2s; }
+        details.cat-group:not([open]) > summary::before { transform:rotate(-90deg); }
+        .cat-summary { display:flex; align-items:center; padding:10px 14px; border-radius:8px; font-size:0.95rem; color:#4b5563; transition:all 0.2s; }
+        .cat-summary:hover { background:#eff6ff; color:#2563eb; }
+        .cat-summary a { color:inherit; text-decoration:none; flex:1; }
+        .cat-summary .count { font-size:0.8rem; color:#9ca3af; margin-left:auto; }
+        .cat-link { display:block; padding:10px 14px; color:#4b5563; text-decoration:none; border-radius:8px; font-size:0.95rem; transition:all 0.2s; }
+        .cat-link:hover { background:#eff6ff; color:#2563eb; font-weight:600; }
+        
+        
+        
+        
+    
+        .cat-item { margin-bottom:4px; }
+        .cat-row { display:flex; align-items:center; gap:6px; padding:8px 12px; border-radius:8px; transition:all 0.2s; }
+        .cat-row:hover { background:#f3f4f6; }
+        .cat-link { flex:1; color:#4b5563; text-decoration:none; font-size:0.95rem; font-weight:500; }
+        .cat-link:hover { color:#2563eb; }
+        .cat-count { font-size:0.75rem; color:#9ca3af; }
+        .cat-fold { width:24px; height:24px; border:none; background:transparent; color:#9ca3af; cursor:pointer; font-size:0.8rem; border-radius:4px; transition:all 0.2s; flex-shrink:0; }
+        .cat-fold:hover { background:#e5e7eb; color:#4b5563; }
+        .cat-fold.collapsed { transform:rotate(-90deg); }
+        .sidebar-submenu { list-style:none; padding:0 0 0 20px; margin:2px 0 6px 0; }
+        .sidebar-submenu.collapsed { display:none; }
         .sidebar-submenu li { margin-bottom:2px; }
         .sidebar-submenu a { display:block; padding:6px 12px; font-size:0.85rem; color:#6b7280; text-decoration:none; border-radius:6px; transition:all 0.2s; }
         .sidebar-submenu a:hover { background:#f3f4f6; color:#2563eb; }
-        .cat-toggle { cursor:pointer; position:relative; }
-        .cat-toggle::after { content:'▸'; position:absolute; right:12px; font-size:0.7rem; transition:transform 0.2s; color:#9ca3af; }
-        .cat-toggle.open::after { transform:rotate(90deg); }
 
     </style>
 </head>
@@ -139,20 +168,28 @@
     <div class="products-layout">
         <!-- 侧边栏分类导航 (参考 zgzn sidebar) -->
         <aside class="sidebar">
-                        <div class="sidebar-title">产品分类</div>
+                                                                        <div class="sidebar-title">产品分类</div>
             <ul class="sidebar-menu">
-                <li>
-                    <a href="#industrial-robot" class="cat-toggle">🤖 工业机器人设备 <span class="count">12</span></a>
-                    <ul class="sidebar-submenu">
+                <li class="cat-item">
+                    <div class="cat-row">
+                        <a href="#industrial-robot" class="cat-link">🤖 工业机器人设备</a>
+                        <span class="cat-count">12</span>
+                        <button class="cat-fold" data-target="sub-ir">▾</button>
+                    </div>
+                    <ul class="sidebar-submenu" id="sub-ir">
                         <li><a href="#industrial-robot">六轴/SCARA/协作机器人</a></li>
                         <li><a href="#industrial-robot">焊接/喷涂工作站</a></li>
                         <li><a href="#industrial-robot">模块化教学工作站</a></li>
                         <li><a href="#industrial-robot">智能视觉系统</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="#electrical-automation" class="cat-toggle">⚡ 电气及自动化 <span class="count">10</span></a>
-                    <ul class="sidebar-submenu">
+                <li class="cat-item">
+                    <div class="cat-row">
+                        <a href="#electrical-automation" class="cat-link">⚡ 电气及自动化</a>
+                        <span class="cat-count">10</span>
+                        <button class="cat-fold" data-target="sub-ea">▾</button>
+                    </div>
+                    <ul class="sidebar-submenu" id="sub-ea">
                         <li><a href="#electrical-automation">PLC实训装置</a></li>
                         <li><a href="#electrical-automation">电工电子电拖设备</a></li>
                         <li><a href="#electrical-automation">过程控制装置</a></li>
@@ -160,28 +197,42 @@
                         <li><a href="#electrical-automation">单片机/自动化平台</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="#mechanical-automation" class="cat-toggle">🔩 机械及自动化 <span class="count">7</span></a>
-                    <ul class="sidebar-submenu">
+                <li class="cat-item">
+                    <div class="cat-row">
+                        <a href="#mechanical-automation" class="cat-link">🔩 机械及自动化</a>
+                        <span class="cat-count">7</span>
+                        <button class="cat-fold" data-target="sub-ma">▾</button>
+                    </div>
+                    <ul class="sidebar-submenu" id="sub-ma">
                         <li><a href="#mechanical-automation">数控设备维修</a></li>
                         <li><a href="#mechanical-automation">楼宇消防/智能化</a></li>
                         <li><a href="#mechanical-automation">供配电/照明系统</a></li>
                         <li><a href="#mechanical-automation">电气安装维修</a></li>
                     </ul>
                 </li>
-                <li><a href="#instrumentation">📊 过程控制与仪器仪表 <span class="count">3</span></a></li>
-                <li>
-                    <a href="#new-energy" class="cat-toggle">🚗 新能源汽车 <span class="count">10</span></a>
-                    <ul class="sidebar-submenu">
+                <li class="cat-item">
+                    <div class="cat-row"><a href="#instrumentation" class="cat-link">📊 过程控制与仪器仪表</a><span class="cat-count">3</span></div>
+                </li>
+                <li class="cat-item">
+                    <div class="cat-row">
+                        <a href="#new-energy" class="cat-link">🚗 新能源汽车</a>
+                        <span class="cat-count">10</span>
+                        <button class="cat-fold" data-target="sub-ne">▾</button>
+                    </div>
+                    <ul class="sidebar-submenu" id="sub-ne">
                         <li><a href="#new-energy">混合动力/氢能源</a></li>
                         <li><a href="#new-energy">线控底盘系列</a></li>
                         <li><a href="#new-energy">传感器实训台</a></li>
                         <li><a href="#new-energy">智能网联实训车</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="#ai-network" class="cat-toggle">🧠 人工智能与网络 <span class="count">9</span></a>
-                    <ul class="sidebar-submenu">
+                <li class="cat-item">
+                    <div class="cat-row">
+                        <a href="#ai-network" class="cat-link">🧠 人工智能与网络</a>
+                        <span class="cat-count">9</span>
+                        <button class="cat-fold" data-target="sub-ai">▾</button>
+                    </div>
+                    <ul class="sidebar-submenu" id="sub-ai">
                         <li><a href="#ai-network">AI应用技术实训室</a></li>
                         <li><a href="#ai-network">网络安全攻防演练</a></li>
                         <li><a href="#ai-network">网络系统管理运维</a></li>
@@ -189,7 +240,9 @@
                         <li><a href="#ai-network">数据采集与可视化</a></li>
                     </ul>
                 </li>
-                <li><a href="#automation">🔧 非标自动化设备 <span class="count">3</span></a></li>
+                <li class="cat-item">
+                    <div class="cat-row"><a href="#automation" class="cat-link">🔧 非标自动化设备</a><span class="cat-count">3</span></div>
+                </li>
             </ul>
         </aside>
 
@@ -2256,14 +2309,16 @@
             document.body.style.overflow = 'hidden';
         };
         
-        // Sidebar submenu toggle
-        document.querySelectorAll('.cat-toggle').forEach(function(toggle){
-            toggle.addEventListener('click', function(e){
-                e.preventDefault();
-                var submenu = this.nextElementSibling;
-                if(submenu && submenu.classList.contains('sidebar-submenu')){
-                    submenu.classList.toggle('open');
-                    this.classList.toggle('open');
+        
+    
+        // Sidebar fold toggle
+        document.querySelectorAll('.cat-fold').forEach(function(btn){
+            btn.addEventListener('click', function(){
+                var target = this.getAttribute('data-target');
+                var sub = document.getElementById(target);
+                if(sub){
+                    sub.classList.toggle('collapsed');
+                    this.classList.toggle('collapsed');
                 }
             });
         });
@@ -2359,14 +2414,16 @@
     
     // closeModal 保持不变
     
-        // Sidebar submenu toggle
-        document.querySelectorAll('.cat-toggle').forEach(function(toggle){
-            toggle.addEventListener('click', function(e){
-                e.preventDefault();
-                var submenu = this.nextElementSibling;
-                if(submenu && submenu.classList.contains('sidebar-submenu')){
-                    submenu.classList.toggle('open');
-                    this.classList.toggle('open');
+        
+    
+        // Sidebar fold toggle
+        document.querySelectorAll('.cat-fold').forEach(function(btn){
+            btn.addEventListener('click', function(){
+                var target = this.getAttribute('data-target');
+                var sub = document.getElementById(target);
+                if(sub){
+                    sub.classList.toggle('collapsed');
+                    this.classList.toggle('collapsed');
                 }
             });
         });

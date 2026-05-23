@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { margin:0; padding:20px; font-family:sans-serif; }
+.sidebar { width:250px; position:sticky; top:20px; }
+.sidebar-title { font-size:1.1rem; font-weight:700; margin-bottom:12px; border-bottom:2px solid #2563eb; padding-bottom:8px; }
+.sidebar-menu { list-style:none; padding:0; }
+.sidebar-menu li { margin-bottom:4px; }
+.cat-main { display:block; padding:10px 14px; color:#4b5563; text-decoration:none; border-radius:8px; font-size:0.95rem; }
+.cat-main:hover { background:#eff6ff; color:#2563eb; }
+.cat-toggle { display:inline-block; cursor:pointer; padding:4px 8px; margin-left:4px; vertical-align:middle; background:#f3f4f6; border-radius:4px; font-size:0.8rem; user-select:none; }
+.cat-toggle::after { content:" ▸"; font-size:0.7rem; color:#9ca3af; transition:transform 0.2s; }
+.cat-toggle.open::after { transform:rotate(90deg); }
+.sidebar-submenu { list-style:none; padding:0 0 0 20px; margin:4px 0 8px 0; display:none; }
+.sidebar-submenu.open { display:block; }
+.sidebar-submenu a { display:block; padding:6px 12px; font-size:0.85rem; color:#6b7280; text-decoration:none; border-radius:6px; }
+.sidebar-submenu a:hover { background:#f3f4f6; color:#2563eb; }
+.content { margin-left:280px; padding:20px; }
+.block { min-height:400px; padding:40px; margin-bottom:20px; border-radius:8px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-title">产品分类</div>
+    <ul class="sidebar-menu">
+        <li>
+            <a href="#industrial-robot" class="cat-main">🤖 工业机器人设备</a>
+            <span class="cat-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"></span>
+            <ul class="sidebar-submenu">
+                <li><a href="#industrial-robot">六轴/SCARA/协作机器人</a></li>
+                <li><a href="#industrial-robot">焊接/喷涂工作站</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#electrical-automation" class="cat-main">⚡ 电气及自动化</a>
+            <span class="cat-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"></span>
+            <ul class="sidebar-submenu">
+                <li><a href="#electrical-automation">PLC实训装置</a></li>
+                <li><a href="#electrical-automation">电工电子电拖设备</a></li>
+            </ul>
+        </li>
+        <li><a href="#instrumentation" class="cat-main">📊 过程控制与仪器仪表</a></li>
+    </ul>
+</aside>
+
+<div class="content">
+    <h2>测试页面</h2>
+    <p>点击左侧分类链接，看能否跳转到对应区块。</p>
+    <div id="industrial-robot" class="block" style="background:#dbeafe;"><h3>🤖 工业机器人设备</h3><p>这是工业机器人设备区块</p></div>
+    <div id="electrical-automation" class="block" style="background:#d1fae5;"><h3>⚡ 电气及自动化</h3><p>这是电气及自动化区块</p></div>
+    <div id="instrumentation" class="block" style="background:#e0f2fe;"><h3>📊 过程控制与仪器仪表</h3><p>这是仪器仪表区块</p></div>
+</div>
+
+<script>
+// 测试：点击 cat-main 时打印日志
+document.querySelectorAll('.cat-main').forEach(function(link){
+    link.addEventListener('click', function(e){
+        console.log('点击了:', this.href);
+    });
+});
+// cat-toggle 点击展开子菜单
+document.querySelectorAll('.cat-toggle').forEach(function(toggle){
+    toggle.addEventListener('click', function(e){
+        e.stopPropagation(); // 阻止冒泡到 cat-main
+        this.classList.toggle('open');
+        var sub = this.nextElementSibling;
+        if(sub && sub.classList.contains('sidebar-submenu')){
+            sub.classList.toggle('open');
+        }
+    });
+});
+</script>
+</body>
+</html>
