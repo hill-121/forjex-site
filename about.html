@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>关于我们 — FORJEX 卓铸</title>
-    <meta name="description" content="FORJEX卓铸，专注职教培训设备、教学仪器、仪器仪表，20年+行业经验，服务多家院校。">
+    <meta name="description" content="FORJEX卓铸，20年+行业经验，专注职教培训设备、教学仪器与仪器仪表，49款产品，服务高职、中职、技师学院与企业培训中心，提供方案设计、安装调试与培训。">
+    <meta name="robots" content="index,follow">
+    <meta property="og:title" content="关于我们 — FORJEX 卓铸">
+    <meta property="og:description" content="20年+行业经验，49款实训产品，覆盖工业机器人、PLC、液压气动、新能源汽车、AI与网络等方向，提供从方案设计到售后的全程服务。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://forjex.is-a.dev/about.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
@@ -52,6 +58,11 @@
         .btn-white:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.2); }
         .btn-outline-white { background:rgba(255,255,255,0.2); color:#fff; border:2px solid rgba(255,255,255,0.5); }
         .btn-outline-white:hover { background:rgba(255,255,255,0.3); }
+        .process-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:20px; margin:24px 0 8px; }
+        .process-step { background:#fff; padding:22px; border-radius:10px; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+        .process-num { font-size:0.85rem; font-weight:700; color:#2563eb; margin-bottom:10px; }
+        .process-step h4 { font-size:1.05rem; font-weight:700; color:#111827; margin-bottom:8px; }
+        .process-step p { color:#6b7280; font-size:0.9rem; line-height:1.7; margin:0; }
         @media (max-width: 768px) {
             .page-hero { padding:40px 0; }
             .page-hero h1 { font-size:1.6rem; }
@@ -64,6 +75,8 @@
             .cta-about .btn-group { flex-direction:column; align-items:center; }
             .btn { width:100%; max-width:280px; }
         }
+        .process-grid { grid-template-columns:1fr; }
+        .process-step { padding:20px; }
     </style>
 </head>
 <body>
@@ -130,16 +143,16 @@
 
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-number">多家</div>
-                        <div class="stat-label">合作院校</div>
+                        <div class="stat-number">49</div>
+                        <div class="stat-label">款产品</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">3000+</div>
                         <div class="stat-label">实训设备交付</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">有</div>
-                        <div class="stat-label">海外客户</div>
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">个主流品牌</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">20年+</div>
@@ -183,6 +196,45 @@
                 <div class="highlight-box" style="margin-top:24px;">
                     <strong style="color:#1e40af; display:block; margin-bottom:8px;">非标自动化设备业务说明：</strong>
                     <p style="color:#4b5563;">我们为各行业客户提供定制化的非标自动化设备解决方案，涵盖自动化产线设计、专机设备研发、工装夹具制造等。通过深入了解客户的生产工艺和需求，我们提供从方案设计、设备制造、安装调试到售后维护的一站式服务，帮助客户提升生产效率、降低人工成本、保证产品质量。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务流程 -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-block">
+                    <h3>服务流程</h3>
+                    <p>从需求沟通到售后支持，每个环节都有明确的交付内容与响应方式，帮助院校和企业降低采购与实施风险。</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-step">
+                        <div class="process-num">01 / 需求沟通</div>
+                        <h4>需求梳理</h4>
+                        <p>了解专业方向、实训目标、设备数量与预算，确认使用场景与课程安排。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">02 / 方案设计</div>
+                        <h4>方案与报价</h4>
+                        <p>配置设备方案、训练布局与课程配套，提供书面方案和明确报价。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">03 / 采购制造</div>
+                        <h4>供应与制造</h4>
+                        <p>厂家直供或定制制造，跟进生产进度、质量检查与交付安排。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">04 / 安装调试</div>
+                        <h4>现场实施</h4>
+                        <p>设备安装、系统调试、功能测试与安全检查，确保按方案投入使用。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-num">05 / 培训与售后</div>
+                        <h4>培训与支持</h4>
+                        <p>操作与教学培训、教材与视频支持，长期技术响应与整改服务。</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -264,7 +316,9 @@
                         <li><a href="products.html#electrical-automation">电气及自动化</a></li>
                         <li><a href="products.html#mechanical-automation">机械及自动化</a></li>
                         <li><a href="products.html#new-energy">新能源汽车</a></li>
+                        <li><a href="products.html#instrumentation">过程控制与仪器仪表</a></li>
                         <li><a href="products.html#ai-network">人工智能与网络</a></li>
+                        <li><a href="products.html#automation">非标自动化设备</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
