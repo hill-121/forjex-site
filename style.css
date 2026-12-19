@@ -943,3 +943,17 @@ img { max-width: 100%; display: block; }
     .business-card { padding:20px; }
     .business-card h3 { font-size:1.1rem; }
 }
+
+/* Icons (inline SVG sprite) */
+.icon { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.15em; flex:none; }
+.icon-lg { width:32px; height:32px; }
+.icon-xl { width:40px; height:40px; }
+.business-icon .icon, .brand-value-icon .icon { width:32px; height:32px; }
+.case-icon .icon { width:40px; height:40px; }
+.placeholder-icon { width:56px; height:56px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+.btn .icon { width:18px; height:18px; vertical-align:-3px; margin-right:6px; }
+.footer-icon { width:16px; height:16px; vertical-align:-2px; margin-right:4px; }
+.mobile-cat-tabs .icon { width:16px; height:16px; vertical-align:-2px; margin-right:4px; }
+.category-header h2 { display:flex; align-items:center; justify-content:center; gap:10px; }
+.category-header .icon { width:28px; height:28px; }
+.cat-link .icon { width:16px; height:16px; vertical-align:-2px; margin-right:6px; }
